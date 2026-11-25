@@ -7,6 +7,10 @@
 2026-11-25 - Start database documentation
 2026-11-25 - Finish database documentation
 
+### API documentation
+
+2026-11-25 - Start API documentation
+
 ## Writing code
 
 2026-11-25 - Start writing Flask bootstrap
