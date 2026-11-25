@@ -2,10 +2,12 @@ import click
 
 from .extensions import db
 from .models import PaymentPlan, Role
+from .services.accounts import create_account
 
 
 def register_commands(app):
     app.cli.add_command(seed_db)
+    app.cli.add_command(add_admin)
 
 
 def get_default_db_items():
@@ -65,3 +67,10 @@ def seed_db():
 
     db.session.commit()
     click.echo("Seeding complete")
+
+
+@click.command("add-admin")
+@click.argument("username")
+@click.argument("password")
+def add_admin(username, password):
+    create_account(email=username, password=password, roles=["admin"])
