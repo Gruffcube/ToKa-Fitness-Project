@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from ToKa Fitness!")
+    from .app import create_app
+    app = create_app()
+    app.run()
