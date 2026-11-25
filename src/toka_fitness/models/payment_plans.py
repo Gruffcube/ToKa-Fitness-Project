@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from toka_fitness.extensions import db
 
 if TYPE_CHECKING:
-    from toka_fitness.models.users import User
+    from toka_fitness.models import User
 
 
 class PaymentPlan(db.Model):

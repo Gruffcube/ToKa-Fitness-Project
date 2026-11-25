@@ -10,4 +10,6 @@ If you are in the virtual environment (shown by `(.venv)` at start of command pr
 
 Run `pip install uv` from inside the virtual environment to install uv.
 
-Run `uv run toka` to run the application (dependencies are installed automatically). 
+Run `uv run flask db upgrade` to create the database and `uv run flask seed-db` to seed it. 
+
+Run `uv run toka` to run the application. 

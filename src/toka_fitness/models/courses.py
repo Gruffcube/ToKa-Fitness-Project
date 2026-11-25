@@ -6,8 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from toka_fitness.extensions import db
 
 if TYPE_CHECKING:
-    from toka_fitness.models.large_files import LargeFile
-    from toka_fitness.models.users import User
+    from toka_fitness.models import LargeFile, User
 
 users_course_segments = db.Table(
     "users_course_segments",

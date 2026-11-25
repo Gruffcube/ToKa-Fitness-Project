@@ -1,0 +1,1 @@
+FLASK_APP=toka_fitness.app:create_app

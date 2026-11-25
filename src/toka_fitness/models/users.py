@@ -5,8 +5,7 @@ from sqlalchemy import Boolean, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
-    from toka_fitness.models.courses import Course
-    from toka_fitness.models.payment_plans import PaymentPlan
+    from toka_fitness.models import Course, PaymentPlan
 
 from toka_fitness.extensions import db
 
@@ -24,7 +23,7 @@ class User(db.Model, UserMixin):
 
     # Foreign keys
     payment_plan_id: Mapped[str] = mapped_column(
-        ForeignKey("payment_plan.id"), nullable=False
+        ForeignKey("payment_plans.id"), nullable=False
     )
 
     # General data
@@ -36,7 +35,7 @@ class User(db.Model, UserMixin):
     password_hash: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
 
     # Relationships
-    roles: Mapped["Role | None"] = relationship(
+    roles: Mapped[list["Role"]] = relationship(
         secondary=roles_users, back_populates="users"
     )
     courses: Mapped[list["Course"]] = relationship(back_populates="uploader")
