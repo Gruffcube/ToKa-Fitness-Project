@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
     from toka_fitness.models.courses import Course
+    from toka_fitness.models.payment_plans import PaymentPlan
 
 from toka_fitness.extensions import db
 
@@ -32,13 +33,14 @@ class User(db.Model, UserMixin):
         String(255), unique=True, nullable=False
     )
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
-    password_hash = Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    password_hash: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
 
     # Relationships
-    roles: Mapped[list["Role | None"]] = relationship(
+    roles: Mapped["Role | None"] = relationship(
         secondary=roles_users, back_populates="users"
     )
-    courses: Mapped[list["Course | None"]] = relationship(back_populates="uploader")
+    courses: Mapped[list["Course"]] = relationship(back_populates="uploader")
+    payment_plan: Mapped["PaymentPlan"] = relationship(back_populates="subscribers")
 
 
 class Role(db.Model, RoleMixin):
@@ -47,9 +49,9 @@ class Role(db.Model, RoleMixin):
     id: Mapped[str] = mapped_column(primary_key=True)
 
     # General data
-    display_name = mapped_column(String, nullable=True, unique=True)
-    description = mapped_column(Text, nullable=True)
+    display_name: Mapped[str] = mapped_column(String, nullable=True, unique=True)
+    description: Mapped[str] = mapped_column(Text, nullable=True)
 
-    users: Mapped[list["User | None"]] = relationship(
+    users: Mapped[list["User"]] = relationship(
         secondary=roles_users, back_populates="roles"
     )

@@ -1,13 +1,13 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Float, ForeignKey, Integer, Text, String
+from sqlalchemy import Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from toka_fitness.extensions import db
 
 if TYPE_CHECKING:
-    from toka_fitness.models.users import User
     from toka_fitness.models.large_files import LargeFile
+    from toka_fitness.models.users import User
 
 users_course_segments = db.Table(
     "users_course_segments",
@@ -32,13 +32,17 @@ class Course(db.Model):
     )
 
     # General data
-    required_payment_plan_tier: Mapped[int] = mapped_column(Integer, nullable=True)
+    required_payment_plan_tier: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0
+    )
     title: Mapped[str] = mapped_column(String, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=True)
 
     # Relationships
     uploader: Mapped["User | None"] = relationship(back_populates="courses")
-    course_segments: Mapped[list["CourseSegment | None"]] = relationship(back_populates="course")
+    course_segments: Mapped[list["CourseSegment"]] = relationship(
+        back_populates="course"
+    )
     thumbnail: Mapped["LargeFile | None"] = relationship(uselist=False)
 
 
@@ -52,12 +56,17 @@ class CourseSegment(db.Model):
     thumbnail_id: Mapped[str] = mapped_column(
         ForeignKey("large_files.id"), nullable=True
     )
+    video_id: Mapped[str] = mapped_column(ForeignKey("large_files.id"), nullable=True)
 
     # General data
-    required_payment_plan_tier: Mapped[int] = mapped_column(Integer, nullable=True)
     title: Mapped[str] = mapped_column(String, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=True)
 
     # Relationships
     course: Mapped["Course"] = relationship(back_populates="course_segments")
-    thumbnail: Mapped["LargeFile | None"] = relationship(uselist=False)
+    thumbnail: Mapped["LargeFile | None"] = relationship(
+        uselist=False, foreign_keys=[thumbnail_id]
+    )
+    video: Mapped["LargeFile | None"] = relationship(
+        uselist=False, foreign_keys=[video_id]
+    )

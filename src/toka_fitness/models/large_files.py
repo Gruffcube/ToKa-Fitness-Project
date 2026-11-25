@@ -1,10 +1,10 @@
-from typing import TYPE_CHECKING
 from secrets import token_hex
 
-from sqlalchemy import Float, ForeignKey, Integer, Text, String
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
 
 from toka_fitness.extensions import db
+
 
 class LargeFile(db.Model):
     __tablename__ = "large_files"
