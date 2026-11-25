@@ -31,7 +31,7 @@ class User(db.Model, UserMixin):
     fs_uniquifier: Mapped[str] = mapped_column(  # Required by flask-security-too
         String(255), unique=True, nullable=False
     )
-    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False)
     password_hash: Mapped[str] = mapped_column(String, nullable=False)
 
     # Relationships
