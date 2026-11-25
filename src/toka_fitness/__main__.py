@@ -1,5 +1,6 @@
 from .config import Config
 
+
 def main() -> None:
     from .app import create_app
 

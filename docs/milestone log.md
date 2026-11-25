@@ -14,3 +14,4 @@
 ## Writing code
 
 2026-11-25 - Start writing Flask bootstrap
+2026-11-25 - Start turning db docs into SQLAlchemy models
