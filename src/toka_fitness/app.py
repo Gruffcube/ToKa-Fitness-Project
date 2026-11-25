@@ -1,5 +1,7 @@
 from flask import Flask
+
 from .config import Config, get_config_table
+
 
 def create_app():
     app = Flask(__name__)
