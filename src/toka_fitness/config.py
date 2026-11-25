@@ -63,7 +63,7 @@ def get_config_table(config):
         table_rows,
         headers=["Variable", "Value", "Variable Type"],
         tablefmt="psql",
-        maxcolwidths=[None, 150, None],
+        maxcolwidths=[None, 100, None],
         break_long_words = True
     )
 
