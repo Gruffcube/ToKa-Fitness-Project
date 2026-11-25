@@ -1,0 +1,2 @@
+class AccountExistsError(Exception):
+    pass

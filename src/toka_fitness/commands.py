@@ -10,26 +10,45 @@ def register_commands(app):
 
 def get_default_db_items():
     default_roles = [
-        Role(id="user", display_name="User", description="A normal user"),
-        Role(id="admin", display_name="Admin", description="An administrator"),
+        Role(
+            name="user",
+            display_name="User",
+            description="A normal user. This is the default.",
+        ),
+        Role(
+            name="curator",
+            display_name="Curator",
+            description="A curator. Can manually approve content that is highly accurate.",
+        ),
+        Role(
+            name="moderator",
+            display_name="Moderator",
+            description="A moderator. Can ban users and approve content that is not harmful.",
+        ),
+        Role(
+            name="admin",
+            display_name="Admin",
+            description="An administrator. Full access to the site.",
+        ),
     ]
     default_payment_plans = [
         PaymentPlan(
-            id="free",
+            name="free",
             display_name="Free Plan",
-            description="The free plan (default)",
+            description="The free plan. This is the default.",
+            tier=0,
         ),
         PaymentPlan(
-            id="premium",
+            name="premium",
             display_name="ToKa Premium",
-            description="The regular premium plan",
+            description="The regular premium plan.",
             tier=1,
             cost_per_month=399,
         ),
         PaymentPlan(
-            id="premium_plus",
+            name="premium_plus",
             display_name="ToKa Premium Plus",
-            description="The advanced premium plan",
+            description="The advanced premium plan.",
             tier=2,
             cost_per_month=1199,
         ),

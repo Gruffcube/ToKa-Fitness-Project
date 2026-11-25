@@ -22,6 +22,7 @@ def create_app():
 
     # Setup Flask-Security-Too
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    app.extensions["user_datastore"] = user_datastore
     security.init_app(app, user_datastore)
 
     # Register blueprints

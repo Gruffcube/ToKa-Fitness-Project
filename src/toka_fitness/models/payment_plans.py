@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class PaymentPlan(db.Model):
     __tablename__ = "payment_plans"
 
-    id: Mapped[str] = mapped_column(String, primary_key=True)
+    name: Mapped[str] = mapped_column(String, primary_key=True)
 
     # General data
     display_name: Mapped[str] = mapped_column(String, unique=True, nullable=True)
@@ -26,4 +26,4 @@ class PaymentPlan(db.Model):
     )
 
     def __repr__(self) -> str:
-        return f"<PaymentPlan: {self.id}, Display_Name: {self.display_name}, Description: {self.description}>"
+        return f"<PaymentPlan: {self.name}, Display_Name: {self.display_name}, Description: {self.description}>"

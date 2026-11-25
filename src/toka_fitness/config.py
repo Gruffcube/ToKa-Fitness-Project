@@ -10,8 +10,12 @@ load_dotenv()
 
 
 # These constants must be lowercase and stripped
-SECRET_VARIABLES = ["secret_key"]  # Not printed by config_table.
+SECRET_VARIABLES = [
+    "secret_key",
+    "security_password_salt",
+]  # Not printed by config_table.
 MANUAL_VARIABLES = [
+    "security_password_salt",
     "debug",
     "testing",
     "port",
@@ -71,6 +75,7 @@ def get_config_table(config):
 class Config:
     project_root = Path(__file__).resolve().parents[2]
 
+    # Loaded
     INSTANCE_DIRECTORY = Path(
         get_environment_variable("INSTANCE_DIRECTORY", Path(project_root, "instance"))
     )
@@ -87,7 +92,15 @@ class Config:
             "LARGE_FILES_LOCATION", Path(INSTANCE_DIRECTORY, "large_files")
         )
     )
-    SECRET_KEY = get_environment_variable("SECRET_KEY", token_hex(64))
+    SECRET_KEY = get_environment_variable("SECRET_KEY", token_hex(32))
+    SECURITY_PASSWORD_SALT = get_environment_variable(
+        "SECURITY_PASSWORD_SALT", token_hex(32)
+    )
+
+    # Constant
+    SECURITY_REGISTERABLE = True
+    SECURITY_SEND_REGISTER_EMAIL = False
+    SECURITY_PASSWORD_HASH = "bcrypt"
 
     if DEBUG:
         HOST = "127.0.0.1"  # Do not remove this. Debug has a high risk of remote code execution

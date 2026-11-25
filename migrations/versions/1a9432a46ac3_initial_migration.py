@@ -1,8 +1,8 @@
 """Initial migration
 
-Revision ID: 026b11da4c04
+Revision ID: 1a9432a46ac3
 Revises:
-Create Date: 2026-11-25 18:02:31.177522
+Create Date: 2026-11-25 20:09:12.408170
 
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = "026b11da4c04"
+revision = "1a9432a46ac3"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -30,33 +30,33 @@ def upgrade():
     )
     op.create_table(
         "payment_plans",
-        sa.Column("id", sa.String(), nullable=False),
+        sa.Column("name", sa.String(), nullable=False),
         sa.Column("display_name", sa.String(), nullable=True),
         sa.Column("description", sa.Text(), nullable=True),
         sa.Column("tier", sa.Integer(), nullable=False),
         sa.Column("cost_per_month", sa.Integer(), nullable=True),
-        sa.PrimaryKeyConstraint("id"),
+        sa.PrimaryKeyConstraint("name"),
         sa.UniqueConstraint("display_name"),
     )
     op.create_table(
         "roles",
-        sa.Column("id", sa.String(), nullable=False),
+        sa.Column("name", sa.String(), nullable=False),
         sa.Column("display_name", sa.String(), nullable=True),
         sa.Column("description", sa.Text(), nullable=True),
-        sa.PrimaryKeyConstraint("id"),
+        sa.PrimaryKeyConstraint("name"),
         sa.UniqueConstraint("display_name"),
     )
     op.create_table(
         "users",
         sa.Column("id", sa.Integer(), nullable=False),
-        sa.Column("payment_plan_id", sa.String(), nullable=False),
+        sa.Column("payment_plan_name", sa.String(), nullable=False),
         sa.Column("email", sa.String(), nullable=False),
         sa.Column("fs_uniquifier", sa.String(length=255), nullable=False),
         sa.Column("active", sa.Boolean(), nullable=False),
-        sa.Column("password_hash", sa.LargeBinary(), nullable=False),
+        sa.Column("password_hash", sa.String(), nullable=False),
         sa.ForeignKeyConstraint(
-            ["payment_plan_id"],
-            ["payment_plans.id"],
+            ["payment_plan_name"],
+            ["payment_plans.name"],
         ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("email"),
@@ -83,16 +83,16 @@ def upgrade():
     op.create_table(
         "roles_users",
         sa.Column("user_id", sa.Integer(), nullable=False),
-        sa.Column("role_id", sa.Integer(), nullable=False),
+        sa.Column("role_name", sa.String(), nullable=False),
         sa.ForeignKeyConstraint(
-            ["role_id"],
-            ["roles.id"],
+            ["role_name"],
+            ["roles.name"],
         ),
         sa.ForeignKeyConstraint(
             ["user_id"],
             ["users.id"],
         ),
-        sa.PrimaryKeyConstraint("user_id", "role_id"),
+        sa.PrimaryKeyConstraint("user_id", "role_name"),
     )
     op.create_table(
         "course_segments",
