@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class PaymentPlan(db.Model):
     __tablename__ = "payment_plans"
 
-    id: Mapped[str] = mapped_column(Integer, primary_key=True)
+    id: Mapped[str] = mapped_column(String, primary_key=True)
 
     # General data
     display_name: Mapped[str] = mapped_column(String, unique=True, nullable=True)
@@ -24,3 +24,6 @@ class PaymentPlan(db.Model):
     subscribers: Mapped[list["User"]] = relationship(
         "User", back_populates="payment_plan"
     )
+
+    def __repr__(self) -> str:
+        return f"<PaymentPlan: {self.id}, Display_Name: {self.display_name}, Description: {self.description}>"

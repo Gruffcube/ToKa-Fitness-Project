@@ -54,3 +54,6 @@ class Role(db.Model, RoleMixin):
     users: Mapped[list["User"]] = relationship(
         secondary=roles_users, back_populates="roles"
     )
+
+    def __repr__(self) -> str:
+        return f"<Role: {self.id}, Display_Name: {self.display_name}, Description: {self.description}>"

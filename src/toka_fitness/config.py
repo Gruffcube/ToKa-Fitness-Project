@@ -19,7 +19,7 @@ MANUAL_VARIABLES = [
     "sqlalchemy_database_uri",
     "large_files_location",
     "secret_key",
-    "instance_directory"
+    "instance_directory",
 ]  # Display at top of config table. These are loaded from disk
 TRUE_STRINGS = [
     "true",
@@ -64,28 +64,32 @@ def get_config_table(config):
         headers=["Variable", "Value", "Variable Type"],
         tablefmt="psql",
         maxcolwidths=[None, 100, None],
-        break_long_words = True
+        break_long_words=True,
     )
 
 
 class Config:
     project_root = Path(__file__).resolve().parents[2]
 
-    INSTANCE_DIRECTORY = Path(get_environment_variable("INSTANCE_DIRECTORY", Path(project_root, "instance")))
+    INSTANCE_DIRECTORY = Path(
+        get_environment_variable("INSTANCE_DIRECTORY", Path(project_root, "instance"))
+    )
     DEBUG = get_environment_variable("DEBUG", False).casefold() in TRUE_STRINGS
     TESTING = get_environment_variable("TESTING", False).casefold() in TRUE_STRINGS
     PORT = get_environment_variable("PORT", 5000)
     HOST = get_environment_variable("HOST", "127.0.0.1")
     SQLALCHEMY_DATABASE_URI = get_environment_variable(
-        "SQLALCHEMY_DATABASE_URI", f"sqlite:///{Path(INSTANCE_DIRECTORY, 'toka_fitness.db')}"
+        "SQLALCHEMY_DATABASE_URI",
+        f"sqlite:///{Path(INSTANCE_DIRECTORY, 'toka_fitness.db')}",
     )
-    LARGE_FILES_LOCATION = Path(get_environment_variable(
-        "LARGE_FILES_LOCATION", Path(INSTANCE_DIRECTORY, "large_files")
-    ))
+    LARGE_FILES_LOCATION = Path(
+        get_environment_variable(
+            "LARGE_FILES_LOCATION", Path(INSTANCE_DIRECTORY, "large_files")
+        )
+    )
     SECRET_KEY = get_environment_variable("SECRET_KEY", token_hex(64))
 
     if DEBUG:
         HOST = "127.0.0.1"  # Do not remove this. Debug has a high risk of remote code execution
-
 
     del project_root  # Remove temporary variables

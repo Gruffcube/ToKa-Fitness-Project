@@ -1,11 +1,12 @@
 import os
-from pathlib import Path
+
 from flask import Flask
 from flask_security import SQLAlchemyUserDatastore
 
+from .commands import register_commands
 from .config import Config, get_config_table
 from .extensions import db, migrate, security
-from .commands import register_commands
+
 
 def create_app():
     app = Flask(__name__)
