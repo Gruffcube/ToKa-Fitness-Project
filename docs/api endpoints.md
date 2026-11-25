@@ -28,9 +28,7 @@ Logs the user in if their credentials are correct.
 
 #### 200 (OK) - Username and password are correct
 
-| Field     | Type  | Purpose       |
-|-----------|-------|---------------|
-| `user_id` | `int` | The user's ID |
+No JSON is returned, but the browser receives a signed session cookie from Flask automatically. 
 
 ```json
 {
@@ -73,15 +71,7 @@ Creates a normal customer account. Admin accounts are created using `uv run flas
 
 #### 200 (OK) - Account created successfully
 
-| Field     | Type  | Purpose       |
-|-----------|-------|---------------|
-| `user_id` | `int` | The user's ID |
-
-```json
-{
-  "user_id": 2321
-}
-```
+No JSON is returned, but the browser receives a signed session cookie from Flask automatically. 
 
 #### Error codes
 
