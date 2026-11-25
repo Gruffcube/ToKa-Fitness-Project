@@ -1,2 +1,13 @@
 # Nov-Dec-Mock-2026-Task2
-School project. 
+
+## How to run
+
+### School computers (PyCharm)
+
+Start by configuring the interpreter as a virtualenv (Python 3.14).
+
+If you are in the virtual environment (shown by `(.venv)` at start of command prompt), you can continue. Otherwise, run `.venv\Scripts\activate` once the interpreter has finished configuring to enter it. 
+
+Run `pip install uv` from inside the virtual environment to install uv.
+
+Run `uv run toka` to run the application (dependencies are installed automatically). 
