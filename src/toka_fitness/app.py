@@ -5,7 +5,7 @@ from flask_security import SQLAlchemyUserDatastore
 
 from .config import Config, get_config_table
 from .extensions import db, migrate, security
-
+from .commands import register_commands
 
 def create_app():
     app = Flask(__name__)
@@ -34,6 +34,10 @@ def create_app():
     os.makedirs(Config.INSTANCE_DIRECTORY, exist_ok=True)
     os.makedirs(Config.LARGE_FILES_LOCATION, exist_ok=True)
 
+    # Register all click commands
+    register_commands(app)
+
+    # Print config
     with app.app_context():
         print(get_config_table(app.config))
 

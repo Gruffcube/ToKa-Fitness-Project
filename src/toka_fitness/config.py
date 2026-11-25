@@ -77,7 +77,7 @@ class Config:
     PORT = get_environment_variable("PORT", 5000)
     HOST = get_environment_variable("HOST", "127.0.0.1")
     SQLALCHEMY_DATABASE_URI = get_environment_variable(
-        "SQLALCHEMY_DATABASE_URI", f"sqlite:///{Path(INSTANCE_DIRECTORY, 'db.sqlite3')}"
+        "SQLALCHEMY_DATABASE_URI", f"sqlite:///{Path(INSTANCE_DIRECTORY, 'toka_fitness.db')}"
     )
     LARGE_FILES_LOCATION = Path(get_environment_variable(
         "LARGE_FILES_LOCATION", Path(INSTANCE_DIRECTORY, "large_files")
