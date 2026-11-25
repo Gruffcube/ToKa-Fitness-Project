@@ -62,7 +62,7 @@ course_segments {
 
 large_files {
   string id PK
-  string location
+  string location UK
   string original_filename
   string mimetype
   int size
@@ -102,3 +102,8 @@ large_files {
 | `course_segments`       | `video_id`                   | `string`, `FK`                        | The ID of the segment's video if it has one                                                                                                                                                     |
 | `course_segments`       | `title`                      | `string`, `NOT NULL`                  | The title of the course segment                                                                                                                                                                 |
 | `course_segments`       | `description`                | `text`                                | The optional description of the course segment.                                                                                                                                                 |
+| `large_files`           | `id`                         | `string`, `PK`                        | The unique ID of the file. Randomly generated using `secrets`                                                                                                                                   |
+| `large_files`           | `location`                   | `string`, `UK`, `NOT NULL`            | The location of the file's binary data. Using a relative filepath for now                                                                                                                       |
+| `large_files`           | `original_filename`          | `string`                              | The optional original filename. This is what the user downloads the file as                                                                                                                     |
+| `large_files`           | `mimetype`                   | `string`, `NOT NULL`                  | The mimetype of the file. The default mimetype for unknown data is `application/octet-stream`                                                                                                   |
+| `large_files`           | `size`                       | `int`, `NOT NULL`                     | The size of the file (measured in bytes)                                                                                                                                                        |
