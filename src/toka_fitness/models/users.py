@@ -1,6 +1,11 @@
-from flask_security import UserMixin, RoleMixin
-from sqlalchemy import Boolean, ForeignKey, Integer, String, LargeBinary, Text
-from sqlalchemy.orm import relationship, Mapped, mapped_column
+from typing import TYPE_CHECKING
+
+from flask_security import RoleMixin, UserMixin
+from sqlalchemy import Boolean, ForeignKey, Integer, LargeBinary, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+if TYPE_CHECKING:
+    from toka_fitness.models.courses import Course
 
 from toka_fitness.extensions import db
 
@@ -12,6 +17,8 @@ roles_users = db.Table(
 
 
 class User(db.Model, UserMixin):
+    __tablename__ = "users"
+
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
     # Foreign keys
@@ -28,18 +35,21 @@ class User(db.Model, UserMixin):
     password_hash = Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
 
     # Relationships
-    roles: Mapped[list["Role"]] = relationship(
+    roles: Mapped[list["Role | None"]] = relationship(
         secondary=roles_users, back_populates="users"
     )
+    courses: Mapped[list["Course | None"]] = relationship(back_populates="uploader")
 
 
 class Role(db.Model, RoleMixin):
+    __tablename__ = "roles"
+
     id: Mapped[str] = mapped_column(primary_key=True)
 
     # General data
     display_name = mapped_column(String, nullable=True, unique=True)
     description = mapped_column(Text, nullable=True)
 
-    users: Mapped[list["User"]] = relationship(
+    users: Mapped[list["User | None"]] = relationship(
         secondary=roles_users, back_populates="roles"
     )

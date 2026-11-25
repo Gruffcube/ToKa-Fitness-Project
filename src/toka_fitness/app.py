@@ -1,8 +1,8 @@
 from flask import Flask
 
-from .config import Config, get_config_table
-from .blueprints.main import main_bp
 from .blueprints.api import api_bp
+from .blueprints.main import main_bp
+from .config import Config, get_config_table
 
 
 def create_app():
