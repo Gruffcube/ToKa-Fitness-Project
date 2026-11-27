@@ -1,5 +1,4 @@
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.sql.functions import user
 
 from toka_fitness.exceptions import CourseNotFoundError
 from toka_fitness.extensions import db
@@ -109,11 +108,16 @@ def load_course_segment(
         raise CourseNotFoundError(f"Course segment {segment_id} not found")
 
     if user_id is not None and get_progress:
-        user_course_segment = db.session.execute(
-            db.select(UserCourseSegment).filter_by(
-                course_segment_id=segment_id, user_id=user.id
+        user_course_segment = (
+            db.session.execute(
+                db.select(UserCourseSegment).filter_by(
+                    course_segment_id=segment_id, user_id=user_id
+                )
             )
+            .scalars()
+            .first()
         )
+
         if user_course_segment is None:
             video_progress = 0.0
             extra_data = None

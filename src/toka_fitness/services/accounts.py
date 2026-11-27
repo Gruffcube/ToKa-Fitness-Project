@@ -31,8 +31,9 @@ def create_account(email: str, password: str, roles: list[str] | None = None):
     try:
         db.session.flush()
         print(f"Created user: {email}")
-    except (IntegrityError, SQLAlchemyError) as err:
-        print(f"Failed to create user: {email}. Reason: {err}")
+    except IntegrityError, SQLAlchemyError:
+        print(f"Failed to create user: {email}")
         db.session.rollback()
+        raise
 
     return user

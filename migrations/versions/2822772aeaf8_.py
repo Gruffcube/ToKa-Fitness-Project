@@ -1,8 +1,8 @@
-"""Initial migration
+"""empty message
 
-Revision ID: f40e64f1b22f
+Revision ID: 2822772aeaf8
 Revises:
-Create Date: 2026-11-27 11:25:54.030852
+Create Date: 2026-11-27 12:35:12.705106
 
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = "f40e64f1b22f"
+revision = "2822772aeaf8"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -102,10 +102,7 @@ def upgrade():
         sa.Column("video_id", sa.String(), nullable=True),
         sa.Column("title", sa.String(), nullable=False),
         sa.Column("description", sa.Text(), nullable=True),
-        sa.ForeignKeyConstraint(
-            ["course_id"],
-            ["courses.id"],
-        ),
+        sa.ForeignKeyConstraint(["course_id"], ["courses.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(
             ["thumbnail_id"],
             ["large_files.id"],
@@ -123,13 +120,9 @@ def upgrade():
         sa.Column("video_progress", sa.Float(), nullable=False),
         sa.Column("extra_data", sa.Text(), nullable=True),
         sa.ForeignKeyConstraint(
-            ["course_segment_id"],
-            ["course_segments.id"],
+            ["course_segment_id"], ["course_segments.id"], ondelete="CASCADE"
         ),
-        sa.ForeignKeyConstraint(
-            ["user_id"],
-            ["users.id"],
-        ),
+        sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("user_id", "course_segment_id"),
     )
     # ### end Alembic commands ###

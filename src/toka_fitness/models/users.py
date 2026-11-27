@@ -43,6 +43,9 @@ class User(db.Model, UserMixin):
     courses: Mapped[list["Course"]] = relationship(back_populates="uploader")
     payment_plan: Mapped["PaymentPlan"] = relationship(back_populates="subscribers")
 
+    def __repr__(self):
+        return f"User: {self.id}, Email: {self.email}"
+
 
 class Role(db.Model, RoleMixin):
     __tablename__ = "roles"

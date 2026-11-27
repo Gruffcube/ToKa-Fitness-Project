@@ -12,9 +12,11 @@ if TYPE_CHECKING:
 class UserCourseSegment(db.Model):
     __tablename__ = "users_course_segments"
 
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
     course_segment_id: Mapped[int] = mapped_column(
-        ForeignKey("course_segments.id"), primary_key=True
+        ForeignKey("course_segments.id", ondelete="CASCADE"), primary_key=True
     )
 
     # General data
@@ -59,7 +61,9 @@ class CourseSegment(db.Model):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
     # Foreign keys
-    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"), nullable=False)
+    course_id: Mapped[int] = mapped_column(
+        ForeignKey("courses.id", ondelete="CASCADE"), nullable=False
+    )
     thumbnail_id: Mapped[str] = mapped_column(
         ForeignKey("large_files.id"), nullable=True
     )
