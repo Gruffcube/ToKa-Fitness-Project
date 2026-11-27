@@ -25,7 +25,7 @@ def create_account(email: str, password: str, roles: list[str] | None = None):
 
     # Add user to database
     user = current_app.extensions["user_datastore"].create_user(
-        email=email, password_hash=password_hash, roles=roles
+        email=email, password=password_hash, roles=roles
     )
 
     try:
