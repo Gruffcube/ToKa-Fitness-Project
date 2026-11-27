@@ -1,18 +1,16 @@
-from sqlalchemy.sql.selectable import TypedReturnsRows
-
-from toka_fitness.blueprints.main import main_bp
-from flask import render_template, abort, jsonify
-
-from toka_fitness.exceptions import CourseNotFoundError
-from toka_fitness.models import Course
-from toka_fitness.services.courses import load_course
+from flask import abort, render_template
 from flask_security import current_user
 
-@main_bp.route('/course/<course_id>')
+from toka_fitness.blueprints.main import main_bp
+from toka_fitness.exceptions import CourseNotFoundError
+from toka_fitness.services.courses import load_course
+
+
+@main_bp.route("/course/<course_id>")
 def course_preview(course_id):
     try:
         course_id = int(course_id)
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         abort(400, "Course ID must be an integer")
 
     if not 0 <= course_id <= 100000000000:
@@ -28,4 +26,4 @@ def course_preview(course_id):
     except CourseNotFoundError:
         abort(404, "Course not found")
 
-    return jsonify(course_data)
+    return render_template("course_preview.html", course_data=course_data)

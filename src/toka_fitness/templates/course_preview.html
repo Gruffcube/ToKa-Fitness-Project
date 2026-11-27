@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block title %}{{ course_data.title }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ course_data.title }}</h1>
+
+<p>{{ course_data.description }}</p>
+
+{% for segment in course_data.segments %}
+
+    <h2>{{ segment.title }}</h2>
+    <p>{{ segment.description }}</p>
+
+{% endfor %}
+
+{% endblock %}
