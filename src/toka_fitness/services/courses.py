@@ -1,3 +1,6 @@
+import json
+from typing import Any
+
 from sqlalchemy.exc import SQLAlchemyError
 
 from toka_fitness.exceptions import CourseNotFoundError
@@ -63,6 +66,8 @@ def add_course_segment(
         db.session.rollback()
         raise
 
+    return course_segment
+
 
 def load_course(course_id: int, get_progress=True, user_id: int | None = None) -> dict:
     course = db.session.get(Course, course_id)
@@ -123,7 +128,7 @@ def load_course_segment(
             extra_data = None
         else:
             video_progress = user_course_segment.video_progress
-            extra_data = user_course_segment.extra_data
+            extra_data = json.loads(user_course_segment.extra_data)
 
         data = {
             "id": segment.id,
@@ -150,7 +155,7 @@ def save_course_data(
     course_segment_id: int,
     user_id: int,
     video_progress: float | None = None,
-    extra_data: str | None = None,
+    extra_data: Any | None = None,
 ) -> None:
     course_segment = db.session.get(CourseSegment, course_segment_id)
     if course_segment is None:
@@ -160,7 +165,7 @@ def save_course_data(
         "course_segment_id": course_segment_id,
         "user_id": user_id,
         "video_progress": video_progress,
-        "extra_data": extra_data.strip() if extra_data else None,
+        "extra_data": json.dumps(extra_data) if extra_data else None,
     }
 
     data_clean = {k: v for k, v in data.items() if v is not None}

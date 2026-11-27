@@ -1,10 +1,16 @@
 import json
+import random
 from secrets import token_hex
 
 from toka_fitness.app import create_app
 from toka_fitness.extensions import db
 from toka_fitness.services.accounts import create_account
-from toka_fitness.services.courses import add_course_segment, create_course, load_course
+from toka_fitness.services.courses import (
+    add_course_segment,
+    create_course,
+    load_course,
+    save_course_data,
+)
 
 app = create_app()
 
@@ -16,12 +22,28 @@ def test_create_course():
         print("Creating course")
         course_id = create_course(title="Test Course", description="Test Description")
 
+        course_segment_ids = []
         print("Creating course segments")
         for i in range(50):
-            add_course_segment(
+            course_segment_id = add_course_segment(
                 course_id=course_id,
                 title=f"Course segment {i + 1} title",
                 description=f"Course segment {i + 1} description",
+            ).id
+
+            course_segment_ids.append(course_segment_id)
+
+        for course_segment_id in course_segment_ids:
+            extra_data = [
+                [token_hex(4) for _ in range(random.randint(1, 5))]
+                for _ in range(random.randint(1, 5))
+            ]
+
+            save_course_data(
+                course_segment_id,
+                user.id,
+                video_progress=random.uniform(0.0, 100.0),
+                extra_data=extra_data,
             )
 
         print("Loading course segments")
