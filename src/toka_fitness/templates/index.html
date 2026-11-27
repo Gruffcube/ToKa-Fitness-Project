@@ -3,5 +3,9 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-    <h1>Hello World!</h1>
+    <h1>Welcome to ToKa Fitness</h1>
+
+    {% for course in courses %}
+        <a href="{{ url_for('main.course_preview', course_id=course.id) }}"><p>{{ course.title }}</p></a>
+    {% endfor %}
 {% endblock %}

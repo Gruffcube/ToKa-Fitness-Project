@@ -179,3 +179,10 @@ def save_course_data(
     except SQLAlchemyError:
         db.session.rollback()
         raise
+
+
+
+def get_all_courses():
+    courses = db.session.query(Course).all()
+    course_data = [{"id": c.id, "title": c.title} for c in courses]
+    return course_data

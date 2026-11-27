@@ -21,7 +21,7 @@ app = create_app()
 
 def test_create_course():
     with app.app_context():
-        for _ in range(1):
+        for _ in range(50):
             user = create_account(
                 email=f"johndoe{token_hex(8)}", password=token_hex(32)
             )
@@ -37,7 +37,7 @@ def test_create_course():
 
             course_segment_ids = []
             print("Creating course segments")
-            for i in range(5):
+            for i in range(random.randint(1, 20)):
                 section_title = f"{course_title}\nSegment {i + 1}"
                 section_thumbnail_id = _create_thumbnail(section_title)
 
