@@ -1,2 +1,8 @@
-from .course import course_preview as course_preview
-from .index import index as index
+from .course import course_preview, course_segment
+from .index import index
+
+__all__ = [
+    "course_preview",
+    "course_segment",
+    "index",
+]
