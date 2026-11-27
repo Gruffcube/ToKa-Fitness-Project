@@ -14,5 +14,7 @@ class LargeFile(db.Model):
     # General data
     location: Mapped[str] = mapped_column(String, unique=True, nullable=False)
     original_filename: Mapped[str] = mapped_column(String, nullable=True)
-    mimetype: Mapped[str] = mapped_column(String, nullable=False, default='application/octet-stream')
+    mimetype: Mapped[str] = mapped_column(
+        String, nullable=False, default="application/octet-stream"
+    )
     size: Mapped[int] = mapped_column(Integer, nullable=False)
