@@ -2,6 +2,7 @@ import random
 from secrets import token_hex
 
 from toka_fitness.app import create_app
+from toka_fitness.extensions import db
 from toka_fitness.services.db_filesystem import (
     create_file,
     delete_file,
@@ -30,6 +31,8 @@ def test_create_file():
             created_files.append(file_id)
             print(f"Created file: {file_id}, File: {filename}")
 
+        db.session.commit()
+
     input("Press ENTER to continue...")
 
 
@@ -49,6 +52,8 @@ def test_update_file():
 
                 update_file(file_id, content=content, filename=filename)
 
+        db.session.commit()
+
 
 def test_load_file():
     with app.app_context():
@@ -60,6 +65,8 @@ def test_load_file():
     Size: {loaded_file["size"]}
     Content: {loaded_file["content"]}
 """)
+        db.session.commit()
+
     input("Press ENTER to continue...")
 
 
@@ -68,3 +75,5 @@ def test_delete_file():
         for file_id in created_files:
             delete_file(file_id)
             print(f"Deleted file: {file_id}")
+
+        db.session.commit()

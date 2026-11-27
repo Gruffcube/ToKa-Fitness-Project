@@ -42,7 +42,7 @@ def create_file(
     try:
         with open(filepath, mode="wb") as f:
             f.write(content)
-        db.session.commit()
+        db.session.flush()
     except OSError, SQLAlchemyError:
         # Cleanup
         db.session.rollback()
@@ -112,7 +112,7 @@ def update_file(
             with open(temp_path, mode="wb") as f:
                 f.write(content)
 
-            db.session.commit()
+            db.session.flush()
         except OSError, SQLAlchemyError:
             try:
                 os.remove(temp_path)
@@ -133,7 +133,7 @@ def update_file(
             db_pointer.mimetype = mimetype
 
         try:
-            db.session.commit()
+            db.session.flush()
         except SQLAlchemyError:
             db.session.rollback()
             raise
@@ -152,7 +152,7 @@ def delete_file(id: str) -> None:
     db.session.delete(db_pointer)
 
     try:
-        db.session.commit()
+        db.session.flush()
     except SQLAlchemyError:
         db.session.rollback()
         raise

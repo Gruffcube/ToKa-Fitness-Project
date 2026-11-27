@@ -1,9 +1,9 @@
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.sql.functions import user
 
 from toka_fitness.exceptions import CourseNotFoundError
 from toka_fitness.extensions import db
-from toka_fitness.models import User, Course, CourseSegment
-from toka_fitness.services.db_filesystem import create_file
+from toka_fitness.models import Course, CourseSegment, UserCourseSegment
 
 
 def create_course(
@@ -27,7 +27,7 @@ def create_course(
 
     try:
         db.session.add(course)
-        db.session.commit()
+        db.session.flush()
     except SQLAlchemyError:
         db.session.rollback()
         raise
@@ -56,15 +56,16 @@ def add_course_segment(
     data_clean = {k: v for k, v in data.items() if v is not None}
 
     course_segment = CourseSegment(**data_clean)
+
     try:
-        db.session.add(course_segment)
-        db.session.commit()
+        course.course_segments.append(course_segment)
+        db.session.flush()
     except SQLAlchemyError:
         db.session.rollback()
         raise
 
 
-def load_course(course_id: int) -> dict:
+def load_course(course_id: int, get_progress=True, user_id: int | None = None) -> dict:
     course = db.session.get(Course, course_id)
     if course is None:
         raise CourseNotFoundError(f"Course {course_id} not found")
@@ -78,15 +79,92 @@ def load_course(course_id: int) -> dict:
         "segments": [],
     }
 
-    for course_segment in course.course_segments:
-        data["segments"].append(
-            {
-                "id": course_segment.id,
-                "title": course_segment.title,
-                "description": course_segment.description,
-                "thumbnail_id": course_segment.thumbnail_id,
-                "video_id": course_segment.video_id,
-            }
-        )
+    if get_progress:
+        for course_segment in course.course_segments:
+            data["segments"].append(
+                load_course_segment(
+                    course_segment.id, user_id=user_id, get_progress=True
+                )
+            )
+    else:
+        for course_segment in course.course_segments:
+            data["segments"].append(
+                {
+                    "id": course_segment.id,
+                    "title": course_segment.title,
+                    "description": course_segment.description,
+                    "thumbnail_id": course_segment.thumbnail_id,
+                    "video_id": course_segment.video_id,
+                }
+            )
 
     return data
+
+
+def load_course_segment(
+    segment_id: int, user_id: int | None = None, get_progress=True
+) -> dict:
+    segment = db.session.get(CourseSegment, segment_id)
+    if segment is None:
+        raise CourseNotFoundError(f"Course segment {segment_id} not found")
+
+    if user_id is not None and get_progress:
+        user_course_segment = db.session.execute(
+            db.select(UserCourseSegment).filter_by(
+                course_segment_id=segment_id, user_id=user.id
+            )
+        )
+        if user_course_segment is None:
+            video_progress = 0.0
+            extra_data = None
+        else:
+            video_progress = user_course_segment.video_progress
+            extra_data = user_course_segment.extra_data
+
+        data = {
+            "id": segment.id,
+            "title": segment.title,
+            "description": segment.description,
+            "thumbnail_id": segment.thumbnail_id,
+            "video_id": segment.video_id,
+            "video_progress": video_progress,
+            "extra_data": extra_data,
+        }
+    else:
+        data = {
+            "id": segment.id,
+            "title": segment.title,
+            "description": segment.description,
+            "thumbnail_id": segment.thumbnail_id,
+            "video_id": segment.video_id,
+        }
+
+    return data
+
+
+def save_course_data(
+    course_segment_id: int,
+    user_id: int,
+    video_progress: float | None = None,
+    extra_data: str | None = None,
+) -> None:
+    course_segment = db.session.get(CourseSegment, course_segment_id)
+    if course_segment is None:
+        raise CourseNotFoundError(f"Course segment {course_segment_id} not found")
+
+    data = {
+        "course_segment_id": course_segment_id,
+        "user_id": user_id,
+        "video_progress": video_progress,
+        "extra_data": extra_data.strip() if extra_data else None,
+    }
+
+    data_clean = {k: v for k, v in data.items() if v is not None}
+    user_course_segment = UserCourseSegment(**data_clean)
+
+    try:
+        db.session.merge(user_course_segment)
+        db.session.flush()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise

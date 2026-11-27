@@ -1,8 +1,8 @@
 """Initial migration
 
-Revision ID: 8430168e651a
+Revision ID: f40e64f1b22f
 Revises:
-Create Date: 2026-11-27 09:14:18.614786
+Create Date: 2026-11-27 11:25:54.030852
 
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = "8430168e651a"
+revision = "f40e64f1b22f"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -22,7 +22,7 @@ def upgrade():
         "large_files",
         sa.Column("id", sa.String(), nullable=False),
         sa.Column("location", sa.String(), nullable=False),
-        sa.Column("original_filename", sa.String(), nullable=False),
+        sa.Column("original_filename", sa.String(), nullable=True),
         sa.Column("mimetype", sa.String(), nullable=False),
         sa.Column("size", sa.Integer(), nullable=False),
         sa.PrimaryKeyConstraint("id"),

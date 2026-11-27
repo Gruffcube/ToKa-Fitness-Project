@@ -8,15 +8,23 @@ from toka_fitness.extensions import db
 if TYPE_CHECKING:
     from toka_fitness.models import LargeFile, User
 
-users_course_segments = db.Table(
-    "users_course_segments",
-    db.Column("user_id", Integer, ForeignKey("users.id"), primary_key=True),
-    db.Column(
-        "course_segment_id", Integer, ForeignKey("course_segments.id"), primary_key=True
-    ),
-    db.Column("video_progress", Float, default=0.0, nullable=False),
-    db.Column("extra_data", Text, nullable=True),
-)
+
+class UserCourseSegment(db.Model):
+    __tablename__ = "users_course_segments"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    course_segment_id: Mapped[int] = mapped_column(
+        ForeignKey("course_segments.id"), primary_key=True
+    )
+
+    # General data
+    video_progress: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    extra_data: Mapped[str] = mapped_column(Text, nullable=True)
+
+    # Relationships
+    course_segment: Mapped["CourseSegment"] = relationship(
+        back_populates="users_course_segments"
+    )
 
 
 class Course(db.Model):
@@ -68,4 +76,7 @@ class CourseSegment(db.Model):
     )
     video: Mapped["LargeFile | None"] = relationship(
         uselist=False, foreign_keys=[video_id]
+    )
+    users_course_segments: Mapped[list["UserCourseSegment"]] = relationship(
+        back_populates="course_segment"
     )

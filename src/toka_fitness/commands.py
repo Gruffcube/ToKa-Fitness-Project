@@ -74,3 +74,4 @@ def seed_db():
 @click.argument("password")
 def add_admin(username, password):
     create_account(email=username, password=password, roles=["admin"])
+    db.session.commit()
