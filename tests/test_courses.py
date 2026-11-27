@@ -17,40 +17,46 @@ app = create_app()
 
 def test_create_course():
     with app.app_context():
-        user = create_account(email=f"johndoe{token_hex(8)}", password=token_hex(32))
-
-        print("Creating course")
-        course_id = create_course(title="Test Course", description="Test Description")
-
-        course_segment_ids = []
-        print("Creating course segments")
-        for i in range(50):
-            course_segment_id = add_course_segment(
-                course_id=course_id,
-                title=f"Course segment {i + 1} title",
-                description=f"Course segment {i + 1} description",
-            ).id
-
-            course_segment_ids.append(course_segment_id)
-
-        for course_segment_id in course_segment_ids:
-            extra_data = [
-                [token_hex(4) for _ in range(random.randint(1, 5))]
-                for _ in range(random.randint(1, 5))
-            ]
-
-            save_course_data(
-                course_segment_id,
-                user.id,
-                video_progress=random.uniform(0.0, 100.0),
-                extra_data=extra_data,
+        for _ in range(1):
+            user = create_account(
+                email=f"johndoe{token_hex(8)}", password=token_hex(32)
             )
 
-        print("Loading course segments")
-        course_json = json.dumps(
-            load_course(course_id=course_id, user_id=user.id), indent=4
-        )
+            print("Creating course")
+            course_id = create_course(
+                title="Test Course", description="Test Description"
+            )
 
-        print(course_json)
+            course_segment_ids = []
+            print("Creating course segments")
+            for i in range(5000):
+                course_segment_id = add_course_segment(
+                    course_id=course_id,
+                    title=f"Course segment {i + 1} title",
+                    description=f"Course segment {i + 1} description",
+                ).id
+
+                course_segment_ids.append(course_segment_id)
+
+            print("Saving segment progress")
+            for course_segment_id in course_segment_ids:
+                extra_data = [
+                    [token_hex(4) for _ in range(random.randint(1, 5))]
+                    for _ in range(random.randint(1, 5))
+                ]
+
+                save_course_data(
+                    course_segment_id,
+                    user.id,
+                    video_progress=random.uniform(0.0, 100.0),
+                    extra_data=extra_data,
+                )
+
+            print("Loading course segments")
+            course_json = json.dumps(
+                load_course(course_id=course_id, user_id=user.id), indent=4
+            )
+
+            print(course_json)
 
         db.session.commit()
