@@ -24,13 +24,26 @@ def test_create_file():
         for _ in range(100):
             filename = "_".join(random.choices(TEST_WORDS, k=random.randint(1, 10)))
             content = "-".join(
-                random.choices(TEST_WORDS, k=random.randint(100, 500))
+                random.choices(TEST_WORDS, k=random.randint(1, 16))
             ).encode("utf-8")
 
             file_id = create_file(content, filename)
             created_files.append(file_id)
             print(f"Created file: {file_id}, File: {filename}")
 
+    input("Press ENTER to continue...")
+
+
+def test_load_file():
+    with app.app_context():
+        for i, file_id in enumerate(created_files):
+            if i % 5 == 0:
+                loaded_file = load_file(file_id)
+                print(f"""Loaded file: {file_id}
+    Filename: {loaded_file["filename"]}
+    Size: {loaded_file["size"]}
+    Content: {loaded_file["content"]}
+""")
     input("Press ENTER to continue...")
 
 
