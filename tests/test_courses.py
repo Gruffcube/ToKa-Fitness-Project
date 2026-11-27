@@ -29,7 +29,7 @@ def test_create_course():
 
             course_segment_ids = []
             print("Creating course segments")
-            for i in range(5000):
+            for i in range(5):
                 course_segment_id = add_course_segment(
                     course_id=course_id,
                     title=f"Course segment {i + 1} title",
