@@ -1,6 +1,9 @@
+import io
 import json
 import random
 from secrets import token_hex
+
+from PIL import Image, ImageDraw, ImageFont
 
 from toka_fitness.app import create_app
 from toka_fitness.extensions import db
@@ -11,6 +14,7 @@ from toka_fitness.services.courses import (
     load_course,
     save_course_data,
 )
+from toka_fitness.services.db_filesystem import create_file
 
 app = create_app()
 
@@ -23,17 +27,25 @@ def test_create_course():
             )
 
             print("Creating course")
+            course_title = f"Test Course {token_hex(4)}"
+            course_thumbnail_id = _create_thumbnail(course_title)
             course_id = create_course(
-                title="Test Course", description="Test Description"
+                title=course_title,
+                description="Test Description",
+                thumbnail_id=course_thumbnail_id,
             )
 
             course_segment_ids = []
             print("Creating course segments")
             for i in range(5):
+                section_title = f"{course_title}\nSegment {i + 1}"
+                section_thumbnail_id = _create_thumbnail(section_title)
+
                 course_segment_id = add_course_segment(
                     course_id=course_id,
-                    title=f"Course segment {i + 1} title",
+                    title=section_title,
                     description=f"Course segment {i + 1} description",
+                    thumbnail_id=section_thumbnail_id,
                 ).id
 
                 course_segment_ids.append(course_segment_id)
@@ -44,7 +56,6 @@ def test_create_course():
                     [token_hex(4) for _ in range(random.randint(1, 5))]
                     for _ in range(random.randint(1, 5))
                 ]
-
                 save_course_data(
                     course_segment_id,
                     user.id,
@@ -60,3 +71,21 @@ def test_create_course():
             print(course_json)
 
         db.session.commit()
+
+
+def _create_thumbnail(name):
+    try:
+        font = ImageFont.truetype("arial.ttf", 40)
+    except OSError:
+        font = ImageFont.load_default()
+
+    image = Image.new("RGBA", (500, 500), (0, 255, 0))
+    draw = ImageDraw.Draw(image)
+    draw.text((0, 0), name, font=font, fill=(0, 0, 0))
+
+    buffer = io.BytesIO()
+    image.save(buffer, format="WEBP")
+    pixel_bytes: bytes = buffer.getvalue()
+
+    file_id = create_file(content=pixel_bytes, mimetype="image/webp")
+    return file_id

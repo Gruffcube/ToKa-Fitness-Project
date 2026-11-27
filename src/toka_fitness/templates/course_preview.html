@@ -6,11 +6,13 @@
 
 <h1>{{ course_data.title }}</h1>
 
+<img src="{{ url_for('api.get_db_file', id=course_data.thumbnail_id) }}" alt="thumbnail">
+
 <p>{{ course_data.description }}</p>
 
 {% for segment in course_data.segments %}
 
-    <h2>{{ segment.title }}</h2>
+    <a href="{{ url_for('main.course_segment', id=segment.id) }}"><h2>{{ segment.title }}</h2></a>
     <p>{{ segment.description }}</p>
 
 {% endfor %}

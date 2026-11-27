@@ -132,6 +132,7 @@ def load_course_segment(
 
         data = {
             "id": segment.id,
+            "course_id": segment.course_id,
             "title": segment.title,
             "description": segment.description,
             "thumbnail_id": segment.thumbnail_id,
@@ -142,6 +143,7 @@ def load_course_segment(
     else:
         data = {
             "id": segment.id,
+            "course_id": segment.course_id,
             "title": segment.title,
             "description": segment.description,
             "thumbnail_id": segment.thumbnail_id,
