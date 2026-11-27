@@ -32,7 +32,9 @@ class User(db.Model, UserMixin):
         String(255), unique=True, nullable=False
     )
     active: Mapped[bool] = mapped_column(Boolean, nullable=False)
-    password_hash: Mapped[str] = mapped_column(String, nullable=False)
+    password: Mapped[str] = mapped_column(
+        String, nullable=False
+    )  # Actually a hash, flask security too expects the field to be called "password"
 
     # Relationships
     roles: Mapped[list["Role"]] = relationship(

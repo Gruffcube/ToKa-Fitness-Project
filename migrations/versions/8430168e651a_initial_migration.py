@@ -1,8 +1,8 @@
 """Initial migration
 
-Revision ID: 1a9432a46ac3
+Revision ID: 8430168e651a
 Revises:
-Create Date: 2026-11-25 20:09:12.408170
+Create Date: 2026-11-27 09:14:18.614786
 
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = "1a9432a46ac3"
+revision = "8430168e651a"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -53,7 +53,7 @@ def upgrade():
         sa.Column("email", sa.String(), nullable=False),
         sa.Column("fs_uniquifier", sa.String(length=255), nullable=False),
         sa.Column("active", sa.Boolean(), nullable=False),
-        sa.Column("password_hash", sa.String(), nullable=False),
+        sa.Column("password", sa.String(), nullable=False),
         sa.ForeignKeyConstraint(
             ["payment_plan_name"],
             ["payment_plans.name"],
