@@ -108,6 +108,7 @@ def update_file(
         db_pointer.size = len(content)
 
         try:
+            os.makedirs(temp_path.parent, exist_ok=True)
             with open(temp_path, mode="wb") as f:
                 f.write(content)
 
@@ -121,8 +122,7 @@ def update_file(
             db.session.rollback()
             raise
         else:
-            os.remove(path)
-            os.rename(temp_path, path)
+            os.replace(temp_path, path)
 
         return
 
