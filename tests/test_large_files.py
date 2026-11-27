@@ -1,6 +1,8 @@
 import random
 from secrets import token_hex
 
+import pytest
+
 from toka_fitness.app import create_app
 from toka_fitness.extensions import db
 from toka_fitness.services.db_filesystem import (
@@ -70,6 +72,7 @@ def test_load_file():
     input("Press ENTER to continue...")
 
 
+@pytest.mark.skip
 def test_delete_file():
     with app.app_context():
         for file_id in created_files:

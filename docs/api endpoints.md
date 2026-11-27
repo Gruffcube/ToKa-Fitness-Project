@@ -79,3 +79,31 @@ No JSON is returned, but the browser receives a signed session cookie from Flask
 |---------------------|----------------------------------------------|
 | `400` (Bad request) | Parameters are malformed or missing          |
 | `409` (Conflict)    | An account with this username already exists |
+
+
+## Get db file
+
+**Endpoint:** `GET /api/file`
+
+**Auth:** None
+
+Gets a file from the database
+
+### Request parameters
+
+| Parameter | Type | Constraints | Optional | Default | Purpose                      |
+|-----------|------|-------------|----------|---------|------------------------------|
+| id        | str  | `string`    | No       | N/A     | The ID of the requested file |
+
+### Responses
+
+#### 200 (OK) - File has been found
+
+A file is returned. 
+
+#### Error codes
+
+| Code                | Reason                              |
+|---------------------|-------------------------------------|
+| `400` (Bad request) | Parameters are malformed or missing |
+| `404` (Not found)   | A file with that ID does not exist  |
