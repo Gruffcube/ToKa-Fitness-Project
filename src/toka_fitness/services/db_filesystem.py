@@ -31,7 +31,7 @@ def create_file(
 
     # Add db pointer
     try:
-        db_pointer.add()
+        db.session.add(db_pointer)
         db.session.flush()
     except SQLAlchemyError:
         # Cleanup - No file written yet
@@ -84,3 +84,85 @@ def load_file(id: str, load_content: bool = True) -> dict:
             "mimetype": db_pointer.mimetype,
             "size": db_pointer.size,
         }
+
+
+def update_file(
+    id: str,
+    content: bytes | None = None,
+    filename: str | None = None,
+    mimetype: str | None = None,
+):
+    """Updates a db file.
+
+    May raise an SQLAlchemyError or OSError.
+    """
+    db_pointer = db.session.get(LargeFile, id)
+
+    if db_pointer is None:
+        raise FileNotFoundError(f"File with id {id} not found")
+
+    if content:
+        path = Path(Config.LARGE_FILES_LOCATION, db_pointer.location)
+        temp_path = Path(Config.LARGE_FILES_LOCATION, "temp", db_pointer.location)
+
+        db_pointer.size = len(content)
+
+        try:
+            with open(temp_path, mode="wb") as f:
+                f.write(content)
+
+            db.session.commit()
+        except OSError, SQLAlchemyError:
+            try:
+                os.remove(temp_path)
+            except FileNotFoundError:
+                pass
+
+            db.session.rollback()
+            raise
+        else:
+            os.remove(path)
+            os.rename(temp_path, path)
+
+        return
+
+    else:
+        if filename is not None:
+            db_pointer.original_filename = filename
+        if mimetype is not None:
+            db_pointer.mimetype = mimetype
+
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            raise
+
+
+def delete_file(id: str) -> None:
+    """Deletes a db file.
+
+    May raise an SQLAlchemyError or OSError.
+    """
+    db_pointer = db.session.get(LargeFile, id)
+    if db_pointer is None:
+        raise FileNotFoundError(f"File with id {id} not found")
+
+    filepath = Path(Config.LARGE_FILES_LOCATION, db_pointer.location)
+    db.session.delete(db_pointer)
+
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
+
+    try:
+        os.remove(filepath)
+    except FileNotFoundError:
+        pass
+    except OSError as e:
+        e.add_note(
+            f"Could not delete the data for file {id}, but the db_pointer was successfuly deleted. The data is now orphaned. Data path: {filepath}"
+        )
+        raise
