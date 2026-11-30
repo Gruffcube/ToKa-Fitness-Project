@@ -1,11 +1,14 @@
+import io
 import json
 from typing import Any
 
+from PIL import Image, ImageDraw, ImageFont
 from sqlalchemy.exc import SQLAlchemyError
 
 from toka_fitness.exceptions import CourseNotFoundError
 from toka_fitness.extensions import db
 from toka_fitness.models import Course, CourseSegment, UserCourseSegment
+from toka_fitness.services.db_filesystem import create_file
 
 
 def create_course(
@@ -20,7 +23,7 @@ def create_course(
         "description": description.strip() if description else None,
         "uploader_id": uploader_id,
         "thumbnail_id": thumbnail_id.strip() if thumbnail_id else None,
-        "payment_plan_tier": payment_plan_tier,
+        "required_payment_plan_tier": payment_plan_tier,
     }
 
     data_clean = {k: v for k, v in data.items() if v is not None}
@@ -181,8 +184,27 @@ def save_course_data(
         raise
 
 
-
 def get_all_courses():
     courses = db.session.query(Course).all()
     course_data = [{"id": c.id, "title": c.title} for c in courses]
     return course_data
+
+
+def create_placeholder_thumbnail(name):
+    try:
+        font = ImageFont.truetype("arial.ttf", 20)
+    except OSError:
+        font = ImageFont.load_default()
+
+    image = Image.new("RGBA", (500, 500), (0, 255, 0))
+    draw = ImageDraw.Draw(image)
+
+    for i in range(10):
+        draw.text((0, 20 * i), name, font=font, fill=(0, 0, 0))
+
+    buffer = io.BytesIO()
+    image.save(buffer, format="WEBP")
+    pixel_bytes: bytes = buffer.getvalue()
+
+    file_id = create_file(content=pixel_bytes, mimetype="image/webp")
+    return file_id

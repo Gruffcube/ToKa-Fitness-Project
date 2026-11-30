@@ -1,13 +1,20 @@
 import click
 
+from .dummy_data.dummy_courses import generate_dummy_course_data
 from .extensions import db
 from .models import PaymentPlan, Role
 from .services.accounts import create_account
+from .services.courses import (
+    add_course_segment,
+    create_course,
+    create_placeholder_thumbnail,
+)
 
 
 def register_commands(app):
     app.cli.add_command(seed_db)
     app.cli.add_command(add_admin)
+    app.cli.add_command(seed_dummy_db)
 
 
 def get_default_db_items():
@@ -74,4 +81,38 @@ def seed_db():
 @click.argument("password")
 def add_admin(username, password):
     create_account(email=username, password=password, roles=["admin"])
+    db.session.commit()
+
+
+@click.command("seed-dummy-db")
+@click.argument("max-amount", default=None)
+def seed_dummy_db(max_amount):
+    dummy_course_data = generate_dummy_course_data()
+
+    for amount_created, course_data in enumerate(dummy_course_data):
+        if max_amount is not None and max_amount < amount_created + 1:
+            break
+
+        # Create course
+        thumbnail_id = create_placeholder_thumbnail(course_data["title"])
+        course_id = create_course(
+            title=course_data["title"],
+            thumbnail_id=thumbnail_id,
+            description=course_data["description"],
+            payment_plan_tier=0,
+        )
+
+        # Add segments
+        for i, segment in enumerate(course_data["segments"]):
+            segment_title = f"{course_data['title']} - Part {i + 1}"
+            segment_thumbnail_id = create_placeholder_thumbnail(segment_title)
+            add_course_segment(
+                course_id,
+                title=segment_title,
+                description=segment["description"],
+                thumbnail_id=segment_thumbnail_id,
+            )
+
+        click.echo(f"Created course {amount_created + 1} of {len(dummy_course_data)}")
+
     db.session.commit()
