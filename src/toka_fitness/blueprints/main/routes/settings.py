@@ -34,6 +34,4 @@ def settings():
         set_setting("use_enlarged_text", form.use_enlarged_text.data)
         set_setting("theme", form.theme.data)
 
-    session.permanent = True
-
     return render_template("settings.html", form=form)
