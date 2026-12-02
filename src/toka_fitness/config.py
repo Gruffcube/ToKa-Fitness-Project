@@ -79,7 +79,7 @@ class Config:
     INSTANCE_DIRECTORY = Path(
         get_environment_variable("INSTANCE_DIRECTORY", Path(project_root, "instance"))
     )
-    DEBUG = get_environment_variable("DEBUG", False).casefold() in TRUE_STRINGS
+    DEBUG = get_environment_variable("DEBUG", True).casefold() in TRUE_STRINGS
     TESTING = get_environment_variable("TESTING", False).casefold() in TRUE_STRINGS
     PORT = get_environment_variable("PORT", 5000)
     HOST = get_environment_variable("HOST", "127.0.0.1")
