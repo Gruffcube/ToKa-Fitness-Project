@@ -33,7 +33,6 @@ def settings():
     if form.validate_on_submit():
         set_setting("use_enlarged_text", form.use_enlarged_text.data)
         set_setting("theme", form.theme.data)
-        print(form.use_enlarged_text.data)
 
     session.permanent = True
 
