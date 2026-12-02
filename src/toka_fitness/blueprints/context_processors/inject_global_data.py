@@ -3,7 +3,6 @@ from flask_security import current_user
 from toka_fitness.services.settings import get_settings
 
 
-
 def inject_global_data():
     return {
         "settings": get_settings(),

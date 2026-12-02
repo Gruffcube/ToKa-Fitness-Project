@@ -1,3 +1,13 @@
 html[data-use-enlarged-text="true" i] {
     font-size: 150%;
 }
+
+html[data-theme="dark" i] {
+    color: white;
+    background-color: black;
+}
+
+html[data-theme="dark" i] a {
+    color: white;
+    background-color: black;
+}
