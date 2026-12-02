@@ -113,6 +113,12 @@ def seed_dummy_db(max_amount):
                 thumbnail_id=segment_thumbnail_id,
             )
 
-        click.echo(f"Created course {amount_created + 1} of {len(dummy_course_data)}")
+        bar_length = 120
+        bar_seg_done = int(((amount_created + 1) / len(dummy_course_data)) * bar_length)
+        bar_seg_not_done = bar_length - bar_seg_done
+        click.echo(
+            f"\rCreating courses ({bar_seg_done * '#'}{bar_seg_not_done * '~'})",
+            nl=False,
+        )
 
     db.session.commit()

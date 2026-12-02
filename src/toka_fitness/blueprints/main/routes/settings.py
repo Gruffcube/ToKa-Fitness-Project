@@ -1,4 +1,4 @@
-from flask import render_template, request, session
+from flask import render_template, request
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, RadioField, SubmitField
 from wtforms.validators import InputRequired, Optional
