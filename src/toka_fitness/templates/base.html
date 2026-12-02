@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>{% block title %}Untitled Page{%endblock%} - Toka Fitness</title>
     <script type="module" src="{{ url_for('static', filename='js/logout.js') }}"></script>
+    {% block scripts %}{% endblock %}
 </head>
 <body>
     <header>
@@ -15,6 +16,7 @@
             {% else %}
                 <button id="logout-button">Log out</button>
             {% endif %}
+             <a href="{{ url_for('main.settings') }}">Settings</a>
         </nav>
     </header>
     {% block content %}

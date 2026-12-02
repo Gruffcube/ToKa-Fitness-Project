@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+    <h1>Settings</h1>
+
+    <form id="settings-form" action="{{ url_for('main.settings') }}" method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        {{ form.use_enlarged_text.label }}
+        {{ form.use_enlarged_text }}
+
+        {{ form.submit() }}
+    </form>
+{% endblock %}
