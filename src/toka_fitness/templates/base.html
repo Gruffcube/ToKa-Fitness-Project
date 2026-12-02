@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-use-enlarged-text="{{ settings.use_enlarged_text }}">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Untitled Page{%endblock%} - Toka Fitness</title>
     <script type="module" src="{{ url_for('static', filename='js/logout.js') }}"></script>
     {% block scripts %}{% endblock %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accessibility.css') }}">
 </head>
 <body>
     <header>

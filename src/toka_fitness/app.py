@@ -3,6 +3,7 @@ import os
 from flask import Flask
 from flask_security import SQLAlchemyUserDatastore
 
+from .blueprints.context_processors import register_context_processors
 from .commands import register_commands
 from .config import Config, get_config_table
 from .extensions import db, migrate, security
@@ -31,6 +32,8 @@ def create_app():
 
     app.register_blueprint(main_bp)
     app.register_blueprint(api_bp, url_prefix="/api")
+
+    register_context_processors(app)
 
     # Create directories
     os.makedirs(Config.INSTANCE_DIRECTORY, exist_ok=True)

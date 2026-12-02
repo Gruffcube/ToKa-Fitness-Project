@@ -9,7 +9,11 @@
 {% block content %}
     <h1>Settings</h1>
 
-    <form id="settings-form" action="{{ url_for('main.settings') }}" method="POST" novalidate>
+    {% if form.errors %}
+      <p>{{ form.errors }}</p>
+    {% endif %}
+
+    <form id="settings-form" action="{{ url_for('main.settings') }}" method="POST">
         {{ form.hidden_tag() }}
 
         {{ form.use_enlarged_text.label }}

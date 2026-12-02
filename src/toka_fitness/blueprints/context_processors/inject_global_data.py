@@ -1,10 +1,11 @@
 from flask_security import current_user
 
-from . import main_bp
+from toka_fitness.services.settings import get_settings
 
 
-@main_bp.context_processor
+
 def inject_global_data():
     return {
+        "settings": get_settings(),
         "signed_in": current_user.is_authenticated,
     }
