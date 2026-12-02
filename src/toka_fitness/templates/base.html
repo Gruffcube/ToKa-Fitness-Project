@@ -3,13 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Untitled Page{%endblock%} - Toka Fitness</title>
+    <script type="module" src="{{ url_for('static', filename='js/logout.js') }}"></script>
 </head>
 <body>
     <header>
         <nav>
             <a href="{{ url_for('main.index') }}">Home</a>
-            <a href="{{ url_for_security('login') }}">Login</a>
-            <a href="{{ url_for_security('register') }}">Register</a>
+            {% if not signed_in %}
+                <a href="{{ url_for_security('login') }}">Login</a>
+                <a href="{{ url_for_security('register') }}">Register</a>
+            {% else %}
+                <button id="logout-button">Log out</button>
+            {% endif %}
         </nav>
     </header>
     {% block content %}
