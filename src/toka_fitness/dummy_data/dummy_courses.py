@@ -1,6 +1,15 @@
 import random
 
-COURSE_TYPES = {"pilates", "crossfit", "yoga", "weightlifting", "jogging", "boxing", "dance fitness", "calisthenics"}
+COURSE_TYPES = {
+    "pilates",
+    "crossfit",
+    "yoga",
+    "weightlifting",
+    "jogging",
+    "boxing",
+    "dance fitness",
+    "calisthenics",
+}
 COURSE_DESC_STARTS = {
     "In this course, we will learn {}.",
     "This course focuses on {}.",
