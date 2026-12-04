@@ -10,6 +10,8 @@
 
 <img alt="thumb" src="{{ url_for('api.get_db_file', id=segment_data.thumbnail_id) }}">
 
+<video alt="video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
+
 <p>{{ segment_data.description }}</p>
 
 {% endblock %}
