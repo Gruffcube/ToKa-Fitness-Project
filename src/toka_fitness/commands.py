@@ -85,8 +85,8 @@ def add_admin(username, password):
 
 
 @click.command("seed-dummy-db")
-@click.argument("max-amount", default=None)
-def seed_dummy_db(max_amount):
+@click.argument("max-amount", default=None, type=int)
+def seed_dummy_db(max_amount: int | None):
     dummy_course_data = generate_dummy_course_data()
 
     for amount_created, course_data in enumerate(dummy_course_data):
@@ -114,7 +114,11 @@ def seed_dummy_db(max_amount):
             )
 
         bar_length = 120
-        bar_seg_done = int(((amount_created + 1) / len(dummy_course_data)) * bar_length)
+        if max_amount is None:
+            bar_seg_done = int(((amount_created + 1) / len(dummy_course_data)) * bar_length)
+        else:
+            bar_seg_done = int(((amount_created + 1) / max_amount) * bar_length)
+
         bar_seg_not_done = bar_length - bar_seg_done
         click.echo(
             f"\rCreating courses ({bar_seg_done * '#'}{bar_seg_not_done * '~'})",
