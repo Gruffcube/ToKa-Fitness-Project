@@ -1,5 +1,6 @@
 import click
 
+from pathlib import Path
 from .dummy_data.dummy_courses import generate_dummy_course_data
 from .extensions import db
 from .models import PaymentPlan, Role
@@ -9,6 +10,9 @@ from .services.courses import (
     create_course,
     create_placeholder_thumbnail,
 )
+from flask import current_app
+
+from .services.db_filesystem import create_file
 
 
 def register_commands(app):
@@ -89,6 +93,13 @@ def add_admin(username, password):
 def seed_dummy_db(max_amount: int | None):
     dummy_course_data = generate_dummy_course_data()
 
+    # Dummy video
+    with current_app.open_resource('static/videos/test_video.mp4', mode='rb') as f:
+        video_bytes = f.read()
+
+    dummy_video_id = create_file(content=video_bytes, mimetype="video/mp4", filename="test_video.mp4")
+
+    # Create courses
     for amount_created, course_data in enumerate(dummy_course_data):
         if max_amount is not None and max_amount < amount_created + 1:
             break
@@ -111,6 +122,7 @@ def seed_dummy_db(max_amount: int | None):
                 title=segment_title,
                 description=segment["description"],
                 thumbnail_id=segment_thumbnail_id,
+                video_id=dummy_video_id,
             )
 
         bar_length = 120
