@@ -16,8 +16,6 @@
 
         <h1>{{ segment_data.title }}</h1>
 
-        <img class="course-thumbnail" alt="thumb" src="{{ url_for('api.get_db_file', id=segment_data.thumbnail_id) }}">
-
         <video id="segment-video" class="segment-video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
 
         <p class="main-paragraph">{{ segment_data.description }}</p>
