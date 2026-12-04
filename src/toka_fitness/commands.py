@@ -115,7 +115,9 @@ def seed_dummy_db(max_amount: int | None):
 
         bar_length = 120
         if max_amount is None:
-            bar_seg_done = int(((amount_created + 1) / len(dummy_course_data)) * bar_length)
+            bar_seg_done = int(
+                ((amount_created + 1) / len(dummy_course_data)) * bar_length
+            )
         else:
             bar_seg_done = int(((amount_created + 1) / max_amount) * bar_length)
 
