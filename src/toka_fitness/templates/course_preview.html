@@ -4,19 +4,21 @@
 
 {% block content %}
 
-<a href="{{ url_for('main.index') }}">Back</a>
+<div class="content-container">
+    <a href="{{ url_for('main.index') }}">Back</a>
 
-<h1>{{ course_data.title }}</h1>
+    <h1>{{ course_data.title }}</h1>
 
-<img src="{{ url_for('api.get_db_file', id=course_data.thumbnail_id) }}" alt="thumbnail">
+    <img src="{{ url_for('api.get_db_file', id=course_data.thumbnail_id) }}" alt="thumbnail">
 
-<p>{{ course_data.description }}</p>
+    <p>{{ course_data.description }}</p>
 
-{% for segment in course_data.segments %}
+    {% for segment in course_data.segments %}
 
-    <a href="{{ url_for('main.course_segment', id=segment.id) }}"><h2>{{ segment.title }}</h2></a>
-    <p>{{ segment.description }}</p>
+        <a href="{{ url_for('main.course_segment', id=segment.id) }}">{{ segment.title }}</a>
+        <p>{{ segment.description }}</p>
 
-{% endfor %}
+    {% endfor %}
+</div>
 
 {% endblock %}
