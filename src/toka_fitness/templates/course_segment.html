@@ -11,17 +11,15 @@
 {% endblock %}
 
 {% block content %}
+    <div class="content-container">
+        <a class="back-link" href="{{ url_for('main.course_preview', course_id=segment_data.course_id) }}">Back</a>
 
-<a href="{{ url_for('main.course_preview', course_id=segment_data.course_id) }}">Back</a>
+        <h1>{{ segment_data.title }}</h1>
 
-<h1>{{ segment_data.title }}</h1>
+        <img class="course-thumbnail" alt="thumb" src="{{ url_for('api.get_db_file', id=segment_data.thumbnail_id) }}">
 
-<img alt="thumb" src="{{ url_for('api.get_db_file', id=segment_data.thumbnail_id) }}">
+        <video id="segment-video" class="segment-video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
 
-<br>
-
-<video id="segment-video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
-
-<p>{{ segment_data.description }}</p>
-
+        <p class="main-paragraph">{{ segment_data.description }}</p>
+    </div>
 {% endblock %}

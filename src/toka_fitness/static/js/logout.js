@@ -1,14 +1,16 @@
 const logoutButton = document.getElementById('logout-button');
 
-logoutButton.addEventListener('click', async () => {
-    console.log("clicked")
+if (window.userId != null) {
+    logoutButton.addEventListener('click', async () => {
+        console.log("clicked")
 
-    await fetch("/logout", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({})
+        await fetch("/logout", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({})
+        });
+        window.location.replace("/");
     });
-    window.location.replace("/");
-});
+}

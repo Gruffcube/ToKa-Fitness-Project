@@ -391,3 +391,21 @@ tr:last-child > * {
 		flex-direction: column;
 	}
 }
+
+
+.segment-video {
+	display: block;
+	width: 100%;
+	max-width: 900px;
+	height: auto;
+	margin: 1.5rem 0;
+	border-radius: 15px;
+	box-shadow: 10px 10px 10px var(--shadow-dark), -10px -10px 10px var(--shadow-light);
+	background-color: var(--bg-surface);
+}
+
+.back-link {
+	display: inline-block;
+	box-sizing: border-box;
+	margin: 0 0 1.5rem 0;
+}
