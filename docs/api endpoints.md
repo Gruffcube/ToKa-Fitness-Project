@@ -2,7 +2,7 @@
 
 ## Create session (login)
 
-**Endpoint:** `POST - /api/session`
+**Endpoint:** `POST - /login`
 
 **Auth: None**
 
@@ -14,27 +14,14 @@ Logs the user in if their credentials are correct.
 |------------------|-----------|-------------|----------|---------|------------------------------------------------------------------------|
 | `username`       | `string`  | N/A         | No       | N/A     | The username or email used to log in                                   |
 | `password`       | `string`  | N/A         | No       | N/A     | The password used to sign in. Not a hash                               |
-| `stay_signed_in` | `boolean` | N/A         | No       | N/A     | Whether the user wants to be logged out after they close their browser |
 
-```json
-{
-  "username": "johnsmith@gmail.com",
-  "password": "password123",
-  "stay_signed_in": true
-}
-```
+This is a form body. Handled by flask security too
 
 ### Responses
 
 #### 200 (OK) - Username and password are correct
 
-No JSON is returned, but the browser receives a signed session cookie from Flask automatically. 
-
-```json
-{
-  "user_id": 2321
-}
-```
+No JSON is returned, but the browser receives a signed session cookie from Flask automatically.
 
 #### Error codes
 
@@ -43,11 +30,9 @@ No JSON is returned, but the browser receives a signed session cookie from Flask
 | `400` (Bad request)  | Parameters are malformed or missing |
 | `401` (Unauthorized) | Username or password incorrect      |
 
-
-
 ## Register
 
-**Endpoint:** `POST - /api/accounts`
+**Endpoint:** `POST - /register`
 
 **Auth:** None
 
@@ -60,12 +45,7 @@ Creates a normal customer account. Admin accounts are created using `uv run flas
 | `username` | `string` | Must be longer than 3 characters. Must be in the valid email format. Cannot contain strange characters (Cc, Cf, Cs, Co, Cn, Zl, Zp) | No       | N/A     | The username or email of the created account |
 | `password` | `string` | Must be longer than 5 characters. Cannot contain strange characters (Cc, Cf, Cs, Co, Cn, Zl, Zp)                                    | No       | N/A     | The password of the created account          |
 
-```json
-{
-  "username": "johnsmith@gmail.com",
-  "password": "password123"
-}
-```
+Submitted as a form.
 
 ### Responses
 

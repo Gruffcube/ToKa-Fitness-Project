@@ -200,7 +200,7 @@ def create_placeholder_thumbnail(name):
     draw = ImageDraw.Draw(image)
 
     for i in range(10):
-        draw.text((0, 20 * i), name, font=font, fill=(0, 0, 0))
+        draw.text((0, 20 * i), f"Dummy thumbnail: {name}", font=font, fill=(0, 0, 0))
 
     buffer = io.BytesIO()
     image.save(buffer, format="WEBP")
