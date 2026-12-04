@@ -25,4 +25,4 @@ I also would split up the blueprints into multiple smaller ones (auth, courses, 
 
 The overall code structure of this site is very messy and unorganized. This is partially due to time constraints, and lack of experience. 
 
-Services commit in this project. This is not an industry standard, and often leads to bugs and strange behavior later on. Instead, I would run flush() when needed, and only commit in routes. 
+Services commit in this project. This is not an industry standard, and often leads to bugs and strange behavior later on. Instead, I would run flush() when needed, and only commit in routes. This also slows down batch operations significantly. 
