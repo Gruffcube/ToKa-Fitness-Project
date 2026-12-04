@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from secrets import token_hex
 from typing import Any
-
+from datetime import timedelta
 from dotenv import load_dotenv, set_key
 from tabulate import tabulate
 
@@ -111,6 +111,9 @@ class Config:
     SECURITY_PASSWORD_HASH = "bcrypt"
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_DURATION = timedelta(days=15)
+    SECURITY_DEFAULT_REMEMBER_ME = True
+
 
     if DEBUG:
         HOST = "127.0.0.1"  # Do not remove this. Debug has a high risk of remote code execution
