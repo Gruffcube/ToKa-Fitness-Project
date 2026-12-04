@@ -87,3 +87,33 @@ A file is returned.
 |---------------------|-------------------------------------|
 | `400` (Bad request) | Parameters are malformed or missing |
 | `404` (Not found)   | A file with that ID does not exist  |
+
+
+## Save video progress
+
+**Endpoint:** `POST /api/video-progress`
+
+**Auth:** Logged in
+
+### Request parameters
+
+Saves the logged-in user's video progress. 
+
+| Parameter      | Type  | Constraints         | Optional | Default | Purpose                                          |
+|----------------|-------|---------------------|----------|---------|--------------------------------------------------|
+| segment_id     | int   | `integer`, positive | No       | N/A     | The id of the segment the user wants to save to. |
+| video_progress | float | `float`, positive   | No       | N/A     | The current timestamp of the video.              |
+
+### Responses
+
+#### 200 (OK) - Updated
+
+Nothing is returned.
+
+#### Error codes
+
+| Code                 | Reason                                |
+|----------------------|---------------------------------------|
+| `400` (Bad request)  | Parameters are malformed or missing   |
+| `404` (Not found)    | A segment with that ID does not exist |
+| `401` (Unauthorized) | The user is not logged in             |

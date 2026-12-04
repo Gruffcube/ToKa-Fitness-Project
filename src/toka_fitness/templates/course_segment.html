@@ -2,6 +2,14 @@
 
 {% block title %}{{ segment_data.title }}{% endblock %}
 
+{% block scripts %}
+    <script>
+        window.videoProgress = {{ video_progress }}
+        window.segmentId = {{ segment_id }}
+    </script>
+    <script type="module" src="{{ url_for('static', filename='js/video_progress.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 
 <a href="{{ url_for('main.course_preview', course_id=segment_data.course_id) }}">Back</a>
@@ -10,7 +18,7 @@
 
 <img alt="thumb" src="{{ url_for('api.get_db_file', id=segment_data.thumbnail_id) }}">
 
-<video alt="video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
+<video id="segment-video" src="{{ url_for('api.get_db_file', id=segment_data.video_id) }}" controls></video>
 
 <p>{{ segment_data.description }}</p>
 

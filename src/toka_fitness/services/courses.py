@@ -131,7 +131,8 @@ def load_course_segment(
             extra_data = None
         else:
             video_progress = user_course_segment.video_progress
-            extra_data = json.loads(user_course_segment.extra_data)
+            raw_extra_data = user_course_segment.extra_data
+            extra_data = json.loads(raw_extra_data) if raw_extra_data else {}
 
         data = {
             "id": segment.id,
