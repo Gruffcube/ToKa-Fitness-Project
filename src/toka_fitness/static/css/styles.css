@@ -83,6 +83,17 @@ body {
 	transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.slider {
+	transform: translateY(100%); /* Set to 0% if JavaScript is unavailable */
+	opacity: 0; /* Set to 1 if JavaScript is unavailable */
+	transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+.slider.loaded {
+	transform: translateY(0);
+	opacity: 1;
+}
+
 img {
 	margin: 0.8rem;
 	border: 0 solid transparent;
@@ -140,6 +151,7 @@ h2,
 	margin-bottom: 5rem;
 }
 
+/* Buttons, submit inputs, and standalone button-style links */
 button,
 a,
 input[type="submit"],
@@ -169,6 +181,7 @@ input[type="button"]:active {
 	transform: scale(0.95);
 }
 
+/* Inline text links inside paragraphs */
 p a {
 	display: inline;
 	padding: 0;
@@ -191,7 +204,7 @@ p a:active {
 	box-shadow: none;
 }
 
-
+/* Course list on home page */
 .course-list {
 	display: flex;
 	flex-direction: column;
@@ -204,7 +217,7 @@ p a:active {
 	display: inline-block;
 }
 
-
+/* Course segments list */
 .segment-list {
 	display: flex;
 	flex-direction: column;
@@ -223,22 +236,44 @@ p a:active {
 	margin: 0;
 }
 
+/* Back link on course and segment pages */
+.back-link {
+	display: inline-block;
+	box-sizing: border-box;
+	margin: 0 0 1.5rem 0;
+}
+
+/* Navbar */
 .navbar {
+	box-sizing: border-box;
 	margin: 1rem 4rem;
 	padding: 1.2rem;
-	gap: 2rem;
+	gap: 1rem 2rem;
 	justify-content: flex-start;
-	height: 12vh;
+	min-height: 12vh;
 	align-items: center;
 	display: flex;
+	flex-wrap: wrap;
+	max-width: calc(100% - 8rem);
+	min-width: 0;
 }
 
 .navbar > button,
 .navbar > a {
 	margin: 0;
+	white-space: nowrap;
 }
 
+#settings-icon {
+	height: 2.5rem;
+	width: auto;
+	max-width: 100%;
+	padding: 0;
+	margin: 0 0 0 auto;
+	flex-shrink: 0;
+}
 
+/* Forms */
 form {
 	display: flex;
 	flex-direction: column;
@@ -319,7 +354,7 @@ select:focus {
 	outline: 2px solid var(--accent);
 }
 
-
+/* Keep submit buttons left-aligned inside forms */
 form input[type="submit"],
 form button {
 	margin: 0.5rem 0 0;
@@ -329,7 +364,7 @@ form + p {
 	margin-top: 1.5rem;
 }
 
-
+/* Validation errors */
 .content-container ul {
 	margin: 0 0 1.25rem 1.5rem;
 	color: var(--error-color);
@@ -340,7 +375,7 @@ form + p {
 	margin-bottom: 0.35rem;
 }
 
-
+/* Tables */
 table {
 	border-collapse: separate;
 	border-spacing: 0;
@@ -372,27 +407,7 @@ tr:last-child > * {
 	border-bottom: none;
 }
 
-#settings-icon {
-	all: revert;
-	height: 100%;
-	width: auto;
-	padding: 0;
-	margin: 0 0 0 auto;
-}
-
-@media (max-width: 768px) {
-	.content-container,
-	.navbar {
-		margin-left: 1rem;
-		margin-right: 1rem;
-	}
-
-	.container {
-		flex-direction: column;
-	}
-}
-
-
+/* Segment video player */
 .segment-video {
 	display: block;
 	width: 100%;
@@ -404,8 +419,15 @@ tr:last-child > * {
 	background-color: var(--bg-surface);
 }
 
-.back-link {
-	display: inline-block;
-	box-sizing: border-box;
-	margin: 0 0 1.5rem 0;
+@media (max-width: 768px) {
+	.content-container,
+	.navbar {
+		margin-left: 1rem;
+		margin-right: 1rem;
+		max-width: calc(100% - 2rem);
+	}
+
+	.container {
+		flex-direction: column;
+	}
 }
