@@ -44,3 +44,4 @@ Run `uv run toka` to run the web server.
 - `LARGE_FILES_LOCATION` - Directory path where large uploaded files are stored. Defaults to `<INSTANCE_DIRECTORY>/large_files`
 - `SECRET_KEY` - Secret key used by Flask to sign session cookies and CSRF tokens. Generated and saved to disk automatically on first run
 - `SECURITY_PASSWORD_SALT` - Password hashing salt used by Flask-Security-Too. Generated and saved to disk automatically on first run
+- `SESSION_COOKIE_SECURE` - If enabled, the session cookie will only be attached to https connections. Disable for local testing, always enable in production. 

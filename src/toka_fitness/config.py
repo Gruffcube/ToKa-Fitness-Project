@@ -59,9 +59,9 @@ def get_config_table(config):
         if key.strip().casefold() in SECRET_VARIABLES:
             continue
         elif key.strip().casefold() in MANUAL_VARIABLES:
-            table_rows.insert(0, [key, str(value), "manual"])
+            table_rows.insert(0, [key, _format_env_var(value), "manual"])
         else:
-            table_rows.append([key, str(value), "auto"])
+            table_rows.append([key, _format_env_var(value), "auto"])
 
     return tabulate(
         table_rows,
@@ -70,6 +70,13 @@ def get_config_table(config):
         maxcolwidths=[None, 100, None],
         break_long_words=True,
     )
+
+
+def _format_env_var(value) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    else:
+        return str(value).strip()
 
 
 class Config:
@@ -96,11 +103,14 @@ class Config:
     SECURITY_PASSWORD_SALT = get_environment_variable(
         "SECURITY_PASSWORD_SALT", token_hex(32)
     )
+    SESSION_COOKIE_SECURE = get_environment_variable("SESSION_COOKIE_SECURE", False)
 
     # Constant
     SECURITY_REGISTERABLE = True
     SECURITY_SEND_REGISTER_EMAIL = False
     SECURITY_PASSWORD_HASH = "bcrypt"
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
 
     if DEBUG:
         HOST = "127.0.0.1"  # Do not remove this. Debug has a high risk of remote code execution
