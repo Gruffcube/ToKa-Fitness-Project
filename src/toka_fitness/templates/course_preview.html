@@ -5,20 +5,22 @@
 {% block content %}
 
 <div class="content-container">
-    <a href="{{ url_for('main.index') }}">Back</a>
+    <a class="back-link" href="{{ url_for('main.index') }}">Back</a>
 
     <h1>{{ course_data.title }}</h1>
 
-    <img src="{{ url_for('api.get_db_file', id=course_data.thumbnail_id) }}" alt="thumbnail">
+    <img class="course-thumbnail" src="{{ url_for('api.get_db_file', id=course_data.thumbnail_id) }}" alt="thumbnail">
 
-    <p>{{ course_data.description }}</p>
+    <p class="main-paragraph">{{ course_data.description }}</p>
 
-    {% for segment in course_data.segments %}
-
-        <a href="{{ url_for('main.course_segment', id=segment.id) }}">{{ segment.title }}</a>
-        <p>{{ segment.description }}</p>
-
-    {% endfor %}
+    <div class="segment-list">
+        {% for segment in course_data.segments %}
+            <div class="segment-item content-container">
+                <a class="segment-link" href="{{ url_for('main.course_segment', id=segment.id) }}">{{ segment.title }}</a>
+                <p>{{ segment.description }}</p>
+            </div>
+        {% endfor %}
+    </div>
 </div>
 
 {% endblock %}
