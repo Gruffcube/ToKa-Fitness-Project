@@ -84,6 +84,7 @@ chat_messages {
     int id PK
     int channel_id FK
     int sender_id FK
+    float time_sent
     text content
 }
 ```
@@ -134,4 +135,5 @@ chat_messages {
 | `chat_messages`         | `id`                         | `int`, `PK`                               | Id                                                                                                                                                                                              |
 | `chat_messages`         | `channel_id`                 | `int`, `FK`, `NOT NULL`                   | The id of the channel the message was sent in                                                                                                                                                   |
 | `chat_messages`         | `sender_id`                  | `int`, `FK`, `NOT NULL`                   | The id of the user who sent the message                                                                                                                                                         |
+| `chat_messages`         | `time_sent`                  | `float`, `NOT NULL`                       | Unix time. When the message was sent                                                                                                                                                            |
 | `chat_messages`         | `content`                    | `text`, `NOT NULL`                        | The text body of the message                                                                                                                                                                    |

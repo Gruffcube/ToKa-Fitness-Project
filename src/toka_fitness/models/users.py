@@ -5,7 +5,7 @@ from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
-    from toka_fitness.models import Course, PaymentPlan, ChatMessage
+    from toka_fitness.models import ChatMessage, Course, PaymentPlan
 
 from toka_fitness.extensions import db
 
