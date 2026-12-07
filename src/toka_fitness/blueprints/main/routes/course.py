@@ -51,4 +51,9 @@ def course_segment():
 
     video_progress = segment_data.get("video_progress", 0)
 
-    return render_template("course_segment.html", segment_data=segment_data, video_progress=video_progress, segment_id=segment_id)
+    return render_template(
+        "course_segment.html",
+        segment_data=segment_data,
+        video_progress=video_progress,
+        segment_id=segment_id,
+    )

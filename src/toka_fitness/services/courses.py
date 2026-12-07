@@ -191,13 +191,13 @@ def get_all_courses():
     return course_data
 
 
-def create_placeholder_thumbnail(name):
+def create_placeholder_thumbnail(name, base_thumbnail: bytes):
     try:
         font = ImageFont.truetype("arial.ttf", 20)
     except OSError:
         font = ImageFont.load_default()
 
-    image = Image.new("RGBA", (500, 500), (255, 255, 255))
+    image = Image.open(io.BytesIO(base_thumbnail)).convert("RGBA")
     draw = ImageDraw.Draw(image)
 
     for i in range(10):

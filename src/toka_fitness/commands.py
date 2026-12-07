@@ -1,17 +1,17 @@
 import click
+from flask import current_app
 
-from pathlib import Path
-from .dummy_data.dummy_courses import generate_dummy_course_data
+from .dummy_data.dummy_courses import (
+    generate_dummy_course_data,
+    get_base_dummy_thumbnails,
+)
 from .extensions import db
 from .models import PaymentPlan, Role
 from .services.accounts import create_account
 from .services.courses import (
     add_course_segment,
     create_course,
-    create_placeholder_thumbnail,
 )
-from flask import current_app
-
 from .services.db_filesystem import create_file
 
 
@@ -92,20 +92,25 @@ def add_admin(username, password):
 @click.argument("max-amount", default=None, type=int)
 def seed_dummy_db(max_amount: int | None):
     dummy_course_data = generate_dummy_course_data()
+    base_dummy_thumbnails = get_base_dummy_thumbnails()
 
     # Dummy video
-    with current_app.open_resource('static/videos/test_video.mp4', mode='rb') as f:
+    with current_app.open_resource("static/videos/test_video.mp4", mode="rb") as f:
         video_bytes = f.read()
 
-    dummy_video_id = create_file(content=video_bytes, mimetype="video/mp4", filename="test_video.mp4")
+    dummy_video_id = create_file(
+        content=video_bytes, mimetype="video/mp4", filename="test_video.mp4"
+    )
 
     # Create courses
     for amount_created, course_data in enumerate(dummy_course_data):
         if max_amount is not None and max_amount < amount_created + 1:
             break
 
+        base_thumbnail_id = base_dummy_thumbnails[course_data["base_thumbnail"]]
+
         # Create course
-        thumbnail_id = create_placeholder_thumbnail(course_data["title"])
+        thumbnail_id = base_thumbnail_id
         course_id = create_course(
             title=course_data["title"],
             thumbnail_id=thumbnail_id,
@@ -116,7 +121,7 @@ def seed_dummy_db(max_amount: int | None):
         # Add segments
         for i, segment in enumerate(course_data["segments"]):
             segment_title = f"{course_data['title']} - Part {i + 1}"
-            segment_thumbnail_id = create_placeholder_thumbnail(segment_title)
+            segment_thumbnail_id = base_thumbnail_id
             add_course_segment(
                 course_id,
                 title=segment_title,
