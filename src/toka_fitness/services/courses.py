@@ -197,7 +197,7 @@ def create_placeholder_thumbnail(name):
     except OSError:
         font = ImageFont.load_default()
 
-    image = Image.new("RGBA", (500, 500), (0, 255, 0))
+    image = Image.new("RGBA", (500, 500), (255, 255, 255))
     draw = ImageDraw.Draw(image)
 
     for i in range(10):

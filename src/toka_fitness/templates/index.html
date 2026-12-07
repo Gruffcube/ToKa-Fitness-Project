@@ -10,6 +10,10 @@
             {% for course in courses %}
                 <a class="course-link" href="{{ url_for('main.course_preview', course_id=course.id) }}">{{ course.title }}</a>
             {% endfor %}
+
+            {% if not courses %}
+                <p>ERROR: No courses - you need to run <code>uv run flask db upgrade</code>, <code>uv run flask seed-db</code>, and <code>uv run flask seed-dummy-db</code> before starting this application.</p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

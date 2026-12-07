@@ -219,21 +219,80 @@ p a:active {
 
 /* Course segments list */
 .segment-list {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 1.5rem;
 	margin-top: 2rem;
 }
 
-.segment-item {
+/* Individual clickable segment tile */
+a.segment-item {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
+	gap: 1rem;
+	width: 100%;
+	padding: 1.25rem;
+	margin: 0;
+	background-color: var(--bg-surface);
+	color: var(--text-main);
+	font-weight: normal;
+	font-size: inherit;
+	border-radius: 15px;
+	box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+a.segment-item:hover {
+	transform: translateY(-4px);
+	box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+}
+
+a.segment-item:active {
+	transform: scale(0.98);
+	box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+}
+
+/* Segment thumbnail formatting */
+.segment-item img.segment-thumbnail {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	margin: 0;
+	border-radius: 10px;
+	transform: none;
+	box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+	max-width: 100%;
+}
+
+/* Segment text and badge area */
+.segment-info {
+	display: flex;
+	flex-direction: column;
 	gap: 0.5rem;
+	flex-grow: 1;
 }
 
 .segment-link {
+	display: block;
 	margin: 0;
+	padding: 0.5rem 1rem;
+	width: 100%;
+	box-sizing: border-box;
+	border-radius: 15px;
+	background-color: var(--accent);
+	color: var(--accent-text);
+	font-size: 1.25rem;
+	font-weight: bold;
+	text-align: center;
+}
+
+.segment-item p {
+	font-size: 0.95rem;
+	margin: 0;
+	opacity: 0.85;
+	line-height: 1.4;
 }
 
 /* Back link on course and segment pages */
@@ -430,8 +489,16 @@ tr:last-child > * {
 	.container {
 		flex-direction: column;
 	}
+
+	.segment-list {
+		grid-template-columns: 1fr;
+	}
 }
 
-.segment-thumbnail {
-	max-width: 50%;
+code {
+	color: var(--bg-page);
+	background-color: var(--text-main);
+	border: solid transparent 0px;
+	border-radius: 5px;
+	padding: 2px;
 }

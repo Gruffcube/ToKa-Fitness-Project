@@ -15,11 +15,13 @@
 
     <div class="segment-list">
         {% for segment in course_data.segments %}
-            <div class="segment-item content-container">
-                <a class="segment-link" href="{{ url_for('main.course_segment', id=segment.id) }}">{{ segment.title }}</a>
-                <img class="segment-thumbnail" alt="thumb" src="{{ url_for('api.get_db_file', id=segment.thumbnail_id) }}">
-                <p>{{ segment.description }}</p>
-            </div>
+            <a class="segment-item content-container" href="{{ url_for('main.course_segment', id=segment.id) }}">
+                <img class="segment-thumbnail" alt="{{ segment.title }}" src="{{ url_for('api.get_db_file', id=segment.thumbnail_id) }}">
+                <div class="segment-info">
+                    <span class="segment-link">{{ segment.title }}</span>
+                    <p>{{ segment.description }}</p>
+                </div>
+            </a>
         {% endfor %}
     </div>
 </div>
