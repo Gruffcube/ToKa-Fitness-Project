@@ -121,7 +121,7 @@ Nothing is returned.
 
 ## Load chats
 
-**Endpoint:** `GET /api/chats`
+**Endpoint:** `GET /api/channels/<channel_id>`
 
 **Auth:** Logged in
 
@@ -129,9 +129,9 @@ Nothing is returned.
 
 Gets messages from a channel
 
-| Parameter  | Type | Constraints         | Optional | Default | Purpose               |
-|------------|------|---------------------|----------|---------|-----------------------|
-| channel_id | int  | `integer`, positive | No       | N/A     | The id of the channel |
+| Parameter  | Type | Constraints         | Optional | Default | Purpose                       |
+|------------|------|---------------------|----------|---------|-------------------------------|
+| channel_id | int  | `integer`, positive | No       | N/A     | The id of the channel. In url |
 
 ### Responses
 
@@ -143,6 +143,17 @@ A list of messages are returned.
 |---------------|----------|---------------------------------|
 | `content`     | `string` | The text content of the message |
 | `sender_name` | `string` | The name of the sender          |
+| `sender_id`   | `int`    | The id of the sender            |
+
+```json
+[
+  {
+    "content": "qwdqwdqd",
+    "sender_name": "john",
+    "sender_id": 23
+  }
+]
+```
 
 #### Error codes
 

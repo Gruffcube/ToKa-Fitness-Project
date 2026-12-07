@@ -18,6 +18,7 @@
 2026-11-27 - Create and test database filesystem
 2026-11~ - Add many services such as courses
 2026-12~ - Add user interface, reuse CSS from design docs. 
+2026-12-07 - Add chat channels
 
 ## What I would do differently
 

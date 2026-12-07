@@ -8,11 +8,11 @@ from .dummy_data.dummy_courses import (
 from .extensions import db
 from .models import PaymentPlan, Role
 from .services.accounts import create_account
+from .services.channels import create_channel
 from .services.courses import (
     add_course_segment,
     create_course,
 )
-from .services.channels import create_channel
 from .services.db_filesystem import create_file
 
 

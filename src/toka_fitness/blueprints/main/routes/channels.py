@@ -1,13 +1,12 @@
-from flask import render_template, abort
+from flask import abort, render_template
 from flask_security import auth_required, current_user
 from flask_wtf import FlaskForm
+from wtforms.fields import StringField
+from wtforms.validators import DataRequired, Length
 
 from toka_fitness.blueprints.main import main_bp
 from toka_fitness.extensions import db
 from toka_fitness.models import ChatChannel
-from wtforms.fields import StringField
-from wtforms.validators import DataRequired, Length
-
 from toka_fitness.services.channels import get_all_channels, send_message
 
 

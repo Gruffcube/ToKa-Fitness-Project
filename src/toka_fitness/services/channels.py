@@ -20,6 +20,7 @@ def load_messages(channel_id, amount=100):
     messages = (
         db.session.execute(
             db.select(ChatMessage)
+            .where(ChatMessage.channel_id == channel_id)
             .order_by(ChatMessage.time_sent.desc(), ChatMessage.id.desc())
             .limit(amount)
         )

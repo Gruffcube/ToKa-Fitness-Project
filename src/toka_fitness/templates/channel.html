@@ -3,6 +3,10 @@
 {% block title %}{{ channel.name }}{% endblock %}
 
 {% block scripts %}
+    <script>
+        window.channelId = {{ channel.id }}
+    </script>
+
     <script type="module" src="{{ url_for('static', filename='js/channel.js') }}"></script>
 {% endblock %}
 
@@ -15,7 +19,7 @@
         <div class="chat-feed" id="chat-feed" data-channel-id="{{ channel.id }}"></div>
 
         <template id="chat-message-template">
-            <div class="chat-message">
+            <div class="chat-message" data-is-self="false">
                 <div class="chat-message-header">
                     <span class="chat-author"></span>
                     <span class="chat-timestamp"></span>
