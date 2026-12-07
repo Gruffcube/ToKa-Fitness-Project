@@ -32,3 +32,11 @@ def create_channel(name):
     db.session.add(channel)
     db.session.commit()
     return channel
+
+
+def get_all_channels():
+    channels = db.session.execute(
+        db.select(ChatChannel)
+    ).scalars().all()
+
+    return channels

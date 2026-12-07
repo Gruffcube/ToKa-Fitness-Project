@@ -12,6 +12,7 @@ from .services.courses import (
     add_course_segment,
     create_course,
 )
+from .services.channels import create_channel
 from .services.db_filesystem import create_file
 
 
@@ -93,6 +94,10 @@ def add_admin(username, password):
 def seed_dummy_db(max_amount: int | None):
     dummy_course_data = generate_dummy_course_data()
     base_dummy_thumbnails = get_base_dummy_thumbnails()
+
+    # Dummy channels
+    create_channel(name='Support')
+    create_channel(name='Social')
 
     # Dummy video
     with current_app.open_resource("static/videos/test_video.mp4", mode="rb") as f:

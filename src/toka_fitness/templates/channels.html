@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Chat Channels{% endblock %}
+
+{% block content %}
+    <div class="content-container">
+        <h1>Chat Channels</h1>
+
+        {% if channels %}
+            <div class="channel-grid">
+                {% for channel in channels %}
+                    <a class="channel-tile" href="/">
+                        <div class="channel-tile-body">
+                            <span class="channel-tile-title">{{ channel.name }}</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="channel-list">
+                <p>No chat channels available.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
