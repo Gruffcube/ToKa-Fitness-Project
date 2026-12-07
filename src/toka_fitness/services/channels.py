@@ -6,7 +6,7 @@ from toka_fitness.models import ChatChannel, ChatMessage
 
 def send_message(user_id, channel_id, content):
     message = ChatMessage(
-        channel_id=channel_id, sender_id=user_id, content=content, time_sent=time.time()
+        channel_id=channel_id, sender_id=user_id, content=content.strip(), time_sent=time.time()
     )
     db.session.add(message)
     db.session.commit()
@@ -35,8 +35,6 @@ def create_channel(name):
 
 
 def get_all_channels():
-    channels = db.session.execute(
-        db.select(ChatChannel)
-    ).scalars().all()
+    channels = db.session.execute(db.select(ChatChannel)).scalars().all()
 
     return channels

@@ -117,3 +117,66 @@ Nothing is returned.
 | `400` (Bad request)  | Parameters are malformed or missing   |
 | `404` (Not found)    | A segment with that ID does not exist |
 | `401` (Unauthorized) | The user is not logged in             |
+
+
+## Load chats
+
+**Endpoint:** `GET /api/chats`
+
+**Auth:** Logged in
+
+### Request parameters
+
+Gets messages from a channel
+
+| Parameter  | Type | Constraints         | Optional | Default | Purpose               |
+|------------|------|---------------------|----------|---------|-----------------------|
+| channel_id | int  | `integer`, positive | No       | N/A     | The id of the channel |
+
+### Responses
+
+#### 200 (OK) - Success
+
+A list of messages are returned.
+
+| Parameter     | Type     | Purpose                         |
+|---------------|----------|---------------------------------|
+| `content`     | `string` | The text content of the message |
+| `sender_name` | `string` | The name of the sender          |
+
+#### Error codes
+
+| Code                 | Reason                                |
+|----------------------|---------------------------------------|
+| `400` (Bad request)  | Parameters are malformed or missing   |
+| `404` (Not found)    | A channel with that ID does not exist |
+| `401` (Unauthorized) | The user is not logged in             |
+
+
+## Send chat
+
+**Endpoint:** `POST /channel/<channel_id>`
+
+**Auth:** Logged in
+
+### Request parameters
+
+Send a message to a channel. Submit as form. Submitted to current url so channel ID is not needed. 
+
+| Parameter  | Type | Constraints                 | Optional | Default | Purpose                           |
+|------------|------|-----------------------------|----------|---------|-----------------------------------|
+| content    | str  | `string`, `0<=length<=1000` | No       | N/A     | The text content of the message   |
+
+### Responses
+
+#### 200 (OK) - Success
+
+Nothing is returned.
+
+#### Error codes
+
+| Code                 | Reason                                |
+|----------------------|---------------------------------------|
+| `400` (Bad request)  | Parameters are malformed or missing   |
+| `404` (Not found)    | A channel with that ID does not exist |
+| `401` (Unauthorized) | The user is not logged in             |

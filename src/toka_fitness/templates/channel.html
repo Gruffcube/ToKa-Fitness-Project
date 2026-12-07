@@ -8,26 +8,25 @@
 
         <h1>{{ channel.name }}</h1>
 
-        {% if messages %}
-            <div class="chat-feed">
-                {% for message in messages %}
-                    <div class="chat-message">
-                        <div class="chat-message-header">
-                            <span class="chat-author">{{ message.sender.username if message.sender else message.sender_id }}</span>
-                            {% if message.time_sent %}
-                                <span class="chat-timestamp">{{ message.time_sent }}</span>
-                            {% endif %}
-                        </div>
-                        <p class="chat-body">{{ message.content }}</p>
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
+        <div class="chat-feed" id="chat-feed" data-channel-id="{{ channel.id }}"></div>
 
-        <form class="chat-form">
-            <label for="message-content">Message</label>
-            <input id="message-content" name="content" type="text" placeholder="Write a message..." required>
-            <button type="submit">Send</button>
+        <template id="chat-message-template">
+            <div class="chat-message">
+                <div class="chat-message-header">
+                    <span class="chat-author"></span>
+                    <span class="chat-timestamp"></span>
+                </div>
+                <p class="chat-body"></p>
+            </div>
+        </template>
+
+        <form class="chat-form" id="chat-form" method="post">
+            {{ chat_form.hidden_tag() }}
+            {{ chat_form.message(placeholder="Type here to chat") }}
         </form>
+
+        {% for error in chat_form.errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
     </div>
 {% endblock %}
