@@ -74,6 +74,18 @@ large_files {
   string mimetype
   int size
 }
+
+chat_channels {
+    int id PK
+    string name PK
+}
+
+chat_messages {
+    int id PK
+    int channel_id FK
+    int sender_id FK
+    text content
+}
 ```
 
 # Data dictionary
@@ -117,3 +129,9 @@ large_files {
 | `large_files`           | `original_filename`          | `string`                                  | The optional original filename. This is what the user downloads the file as                                                                                                                     |
 | `large_files`           | `mimetype`                   | `string`, `NOT NULL`                      | The mimetype of the file. The default mimetype for unknown data is `application/octet-stream`                                                                                                   |
 | `large_files`           | `size`                       | `int`, `NOT NULL`                         | The size of the file (measured in bytes)                                                                                                                                                        |
+| `chat_channels`         | `id`                         | `int`, `PK`                               | Unique ID                                                                                                                                                                                       |
+| `chat_channels`         | `name`                       | `string`, `UK`, `NOT NULL`                | Name of the channel                                                                                                                                                                             |
+| `chat_messages`         | `id`                         | `int`, `PK`                               | Id                                                                                                                                                                                              |
+| `chat_messages`         | `channel_id`                 | `int`, `FK`, `NOT NULL`                   | The id of the channel the message was sent in                                                                                                                                                   |
+| `chat_messages`         | `sender_id`                  | `int`, `FK`, `NOT NULL`                   | The id of the user who sent the message                                                                                                                                                         |
+| `chat_messages`         | `content`                    | `text`, `NOT NULL`                        | The text body of the message                                                                                                                                                                    |

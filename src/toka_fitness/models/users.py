@@ -5,7 +5,7 @@ from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
-    from toka_fitness.models import Course, PaymentPlan
+    from toka_fitness.models import Course, PaymentPlan, ChatMessage
 
 from toka_fitness.extensions import db
 
@@ -42,6 +42,7 @@ class User(db.Model, UserMixin):
     )
     courses: Mapped[list["Course"]] = relationship(back_populates="uploader")
     payment_plan: Mapped["PaymentPlan"] = relationship(back_populates="subscribers")
+    messages: Mapped[list["ChatMessage"]] = relationship(back_populates="sender")
 
     def __repr__(self):
         return f"User: {self.id}, Email: {self.email}"
