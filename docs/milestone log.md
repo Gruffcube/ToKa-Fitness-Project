@@ -16,6 +16,8 @@
 2026-11-25 - Start writing Flask bootstrap
 2026-11-25 - Start turning db docs into SQLAlchemy models
 2026-11-27 - Create and test database filesystem
+2026-11~ - Add many services such as courses
+2026-12~ - Add user interface, reuse CSS from design docs. 
 
 ## What I would do differently
 
