@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ channel.name }}{% endblock %}
+
+{% block content %}
+    <div class="content-container">
+        <a class="back-link" href="{{ url_for('main.channels') }}">Back to Channels</a>
+
+        <h1>{{ channel.name }}</h1>
+
+        {% if messages %}
+            <div class="chat-feed">
+                {% for message in messages %}
+                    <div class="chat-message">
+                        <div class="chat-message-header">
+                            <span class="chat-author">{{ message.sender.username if message.sender else message.sender_id }}</span>
+                            {% if message.time_sent %}
+                                <span class="chat-timestamp">{{ message.time_sent }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="chat-body">{{ message.content }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form class="chat-form">
+            <label for="message-content">Message</label>
+            <input id="message-content" name="content" type="text" placeholder="Write a message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+{% endblock %}

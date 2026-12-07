@@ -9,7 +9,7 @@
         {% if channels %}
             <div class="channel-grid">
                 {% for channel in channels %}
-                    <a class="channel-tile" href="/">
+                    <a class="channel-tile" href="{{ url_for('main.channel', channel_id=channel.id) }}">
                         <div class="channel-tile-body">
                             <span class="channel-tile-title">{{ channel.name }}</span>
                         </div>
