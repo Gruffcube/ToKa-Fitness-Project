@@ -137,6 +137,7 @@ h2,
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: center;
+	flex: 1;
 	margin: 2rem;
 	transition: transform 1s ease;
 }
