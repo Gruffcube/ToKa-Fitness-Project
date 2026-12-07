@@ -2,6 +2,10 @@
 
 {% block title %}{{ channel.name }}{% endblock %}
 
+{% block scripts %}
+    <script type="module" src="{{ url_for('static', filename='js/channel.js') }}"></script>
+{% endblock %}
+
 {% block content %}
     <div class="content-container">
         <a class="back-link" href="{{ url_for('main.channels') }}">Back to Channels</a>

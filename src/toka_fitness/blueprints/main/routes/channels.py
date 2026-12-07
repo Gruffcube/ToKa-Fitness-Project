@@ -38,9 +38,7 @@ def channel(channel_id):
         message = chat_form.message.data
         user_id = current_user.id
 
-
-
         send_message(content=message, user_id=user_id, channel_id=channel_id)
-        return 'OK'
+        return "OK"
 
     return render_template("channel.html", channel=target_channel, chat_form=chat_form)
