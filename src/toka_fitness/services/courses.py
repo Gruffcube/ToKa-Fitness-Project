@@ -187,7 +187,9 @@ def save_course_data(
 
 def get_all_courses():
     courses = db.session.query(Course).all()
-    course_data = [{"id": c.id, "title": c.title} for c in courses]
+    course_data = [
+        {"id": c.id, "title": c.title, "thumbnail_id": c.thumbnail_id} for c in courses
+    ]
     return course_data
 
 

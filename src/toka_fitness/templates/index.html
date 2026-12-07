@@ -6,14 +6,24 @@
     <div class="content-container">
         <h1>Welcome to ToKa Fitness</h1>
 
-        <div class="course-list">
-            {% for course in courses %}
-                <a class="course-link" href="{{ url_for('main.course_preview', course_id=course.id) }}">{{ course.title }}</a>
-            {% endfor %}
-
-            {% if not courses %}
+        {% if courses %}
+            <div class="course-grid">
+                {% for course in courses %}
+                    <a class="course-tile" href="{{ url_for('main.course_preview', course_id=course.id) }}">
+                        <img class="course-tile-thumbnail" alt="{{ course.title }}" src="{{ url_for('api.get_db_file', id=course.thumbnail_id) }}">
+                        <div class="course-tile-body">
+                            <span class="course-tile-title">{{ course.title }}</span>
+                            {% if course.description %}
+                                <p class="course-tile-description">{{ course.description }}</p>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="course-list">
                 <p>ERROR: No courses - you need to run <code>uv run flask db upgrade</code>, <code>uv run flask seed-db</code>, and <code>uv run flask seed-dummy-db</code> before starting this application.</p>
-            {% endif %}
-        </div>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}
