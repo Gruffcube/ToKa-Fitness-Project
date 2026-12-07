@@ -50,7 +50,7 @@ class Course(db.Model):
     # Relationships
     uploader: Mapped["User | None"] = relationship(back_populates="courses")
     course_segments: Mapped[list["CourseSegment"]] = relationship(
-        back_populates="course"
+        back_populates="course", order_by="CourseSegment.id"
     )
     thumbnail: Mapped["LargeFile | None"] = relationship(uselist=False)
 
