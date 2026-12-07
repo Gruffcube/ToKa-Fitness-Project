@@ -132,7 +132,7 @@ async function fetchMessages() {
 
 async function pollMessages() {
     await fetchMessages();
-    pollTimerId = setTimeout(pollMessages, 1500);
+    pollTimerId = setTimeout(pollMessages, 2500);
 }
 
 chatForm.addEventListener('submit', async (event) => {

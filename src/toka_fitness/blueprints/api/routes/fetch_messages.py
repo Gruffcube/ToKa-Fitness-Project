@@ -14,7 +14,7 @@ def get_messages(channel_id):
             "sender_name": _name_from_email(message.sender.email),
             "sender_id": message.sender.id,
         }
-        for message in load_messages(channel_id)
+        for message in load_messages(channel_id, amount=500)
     ]
 
     return jsonify(messages)
