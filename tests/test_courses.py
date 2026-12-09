@@ -8,7 +8,6 @@ from toka_fitness.services.accounts import create_account
 from toka_fitness.services.courses import (
     add_course_segment,
     create_course,
-    create_placeholder_thumbnail,
     load_course,
     save_course_data,
 )
@@ -25,24 +24,20 @@ def test_create_course():
 
             print("Creating course")
             course_title = f"Test Course {token_hex(4)}"
-            course_thumbnail_id = create_placeholder_thumbnail(course_title)
             course_id = create_course(
                 title=course_title,
                 description="Test Description",
-                thumbnail_id=course_thumbnail_id,
             )
 
             course_segment_ids = []
             print("Creating course segments")
             for i in range(random.randint(1, 20)):
                 section_title = f"{course_title}\nSegment {i + 1}"
-                section_thumbnail_id = create_placeholder_thumbnail(section_title)
 
                 course_segment_id = add_course_segment(
                     course_id=course_id,
                     title=section_title,
                     description=f"Course segment {i + 1} description",
-                    thumbnail_id=section_thumbnail_id,
                 ).id
 
                 course_segment_ids.append(course_segment_id)
