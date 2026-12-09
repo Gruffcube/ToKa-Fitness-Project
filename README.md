@@ -1,5 +1,7 @@
 # Nov-Dec-Mock-2026-Task2
 
+**WARNING: THIS IS A PROTOTYPE SCHOOL PROJECT MADE UNDER A VERY SHORT TIMESPAN. NOT PRODUCTION READY. SPAGHETTI CODED**
+
 ## How to setup
 
 ### School computers (or computer where you can't / don't want to install additional software)
